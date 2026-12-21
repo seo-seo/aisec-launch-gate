@@ -1,5 +1,5 @@
 *.zip
-_shts/
+_shots/
 node_modules/
 .DS_Store
 dist/
