@@ -6,6 +6,8 @@ A pre-launch review system for AI products: **100 controls, 9 auditor roles, 2 p
 
 [中文说明](./README.zh-CN.md) · [Why a gate, not a checklist](./docs/category.md) · [Changelog](./CHANGELOG.md)
 
+**Run it in the browser: [aisec.viviai.com/gate](https://aisec.viviai.com/gate/)** — 100 controls, no account, nothing uploaded, exports a Markdown sign-off sheet.
+
 ---
 
 ## The problem this solves

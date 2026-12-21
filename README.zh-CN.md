@@ -4,7 +4,9 @@
 
 面向 AI 产品的上线前评审体系：**100 项控制、9 个审计角色、2 套 Playbook、1 张 GO/NO-GO 门禁单** —— 可以装进 Claude Code / Cursor / Codex 当技能用，也可以让一个不懂安全的产品团队直接照着走。
 
-[English](./README.md) · [为什么是"门禁"而不是"清单"](./docs/category.md) · [变更记录](./CHANGELOG.md)
+[English](./README.md) · [为什么是“门禁”而不是“清单”](./docs/category.md) · [变更记录](./CHANGELOG.md)
+
+**在线直接用：[aisec.viviai.com/gate](https://aisec.viviai.com/gate/)** —— 100 项逐条勾选，不用登录、不上传数据，导出一张 Markdown 门禁单。
 
 ---
 
