@@ -288,3 +288,14 @@ footer a:hover { border-bottom: 1px solid var(--line-2); }
 .u-domains { columns: 2; column-gap: var(--sp-7); list-style: none; padding: 0; margin: 0; }
 .u-domains li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); }
 @media (max-width: 860px) { .u-domains { columns: 1; } }
+
+/* inline code from the checklist backticks */
+code {
+  font-family: var(--mono); font-size: .92em;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 0 3px;
+}
+
+/* anchors from /checklist/ land below the sticky masthead */
+.item, .domain > header, h1, h2, h3 { scroll-margin-top: 88px; }
+@media (max-width: 860px) { .item, .domain > header, h1, h2, h3 { scroll-margin-top: 72px; } }

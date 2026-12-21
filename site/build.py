@@ -34,6 +34,13 @@ def esc(s: str) -> str:
     return html.escape(s, quote=True)
 
 
+def md_inline(s: str) -> str:
+    """Escape, then turn `code spans` into <code>. Escaped first so the source
+    text can never inject markup."""
+    out = esc(s)
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", out)
+
+
 def fix_quotes(doc: str) -> str:
     """Convert paired ASCII quotes in text nodes to typographic quotes.
 
@@ -252,10 +259,10 @@ def build_gate(domains, total):
             rows.append(f"""<article class="item" id="c-{it['id'].replace('.', '-')}" data-id="{it['id']}" data-level="{it['level']}">
   <div class="item-head">
     <span class="id">{it['id']}</span>
-    <span class="name">{esc(it['name'])}</span>
+    <span class="name">{md_inline(it['name'])}</span>
     <span class="lvl lvl-{it['level']}">{it['level']}</span>
   </div>
-  <p class="crit">{esc(it['crit'])} <span class="map">· {esc(it['map'])}</span></p>
+  <p class="crit">{md_inline(it['crit'])} <span class="map">· {esc(it['map'])}</span></p>
   <div class="seg" role="group" aria-label="{it['id']} 判定">
     <button type="button" data-v="pass" aria-pressed="false">符合</button>
     <button type="button" data-v="fail" aria-pressed="false">不符合</button>
@@ -307,7 +314,7 @@ def build_checklist(domains):
     for d in domains:
         rows = "".join(
             f'<tr><td class="id"><a href="/gate/#c-{it["id"].replace(".", "-")}">{it["id"]}</a></td>'
-            f'<td>{esc(it["name"])}</td><td>{esc(it["crit"])}</td>'
+            f'<td>{md_inline(it["name"])}</td><td>{md_inline(it["crit"])}</td>'
             f'<td class="lvl lvl-{it["level"]}">{it["level"]}</td><td class="id">{esc(it["map"])}</td></tr>'
             for it in d["items"]
         )
