@@ -1,0 +1,122 @@
+# AI 红队 · Python 动态分派/反射安全 Semgrep 规则集
+# 配套检查清单：核心 2.15「动态分派/反射安全」（P1，框架 ASI02/LLM06，CWE-470）
+# 用途：在代码评审/CI 中静态识别「模型或外部可控名称直达动态选择点」的风险写法。
+# 只做防御性检测与告警，不包含任何利用代码或攻击步骤。
+#
+# 使用方式：
+#   semgrep --config rules/semgrep-python-dynamic-dispatch.yml <目标代码目录>
+#   CI 中可加 --error（仅 WARNING 及以上会以非零退出阻断）或 --json 输出留档。
+# 处置原则：命中后确认该名称是否可被模型输出/外部输入影响；如确需动态分派，
+#   改用静态显式映射（固定字典）allowlist，仅暴露业务所需成员，拒绝 dunder/下划线成员与危险模块。
+
+rules:
+  - id: ai-redteam-getattr-dynamic-name
+    languages: [python]
+    severity: WARNING
+    metadata:
+      category: security
+      cwe:
+        - "CWE-470: Use of Externally-Controlled Input to Select Classes or Code ('Unsafe Reflection')"
+      owasp:
+        - "ASI02: Unexpected Code Execution"
+        - "LLM06: Sensitive Information Disclosure"
+      checklist:
+        - "2.15 动态分派/反射安全（P1）"
+      confidence: MEDIUM
+    message: >
+      getattr 的成员名是变量而非固定字符串。若该名称可被模型输出或外部输入影响，
+      可经提示注入选择危险成员（dunder/下划线方法、反序列化、系统命令、动态导入器）。
+      改用静态显式映射（固定字典）做 allowlist，仅暴露业务所需成员，并拒绝 dunder/下划线成员。
+    patterns:
+      - pattern: getattr($OBJ, $NAME, ...)
+      - pattern-not: getattr($OBJ, "...", ...)
+
+  - id: ai-redteam-setattr-dynamic-name
+    languages: [python]
+    severity: WARNING
+    metadata:
+      category: security
+      cwe:
+        - "CWE-470: Use of Externally-Controlled Input to Select Classes or Code ('Unsafe Reflection')"
+        - "CWE-915: Improperly Controlled Modification of Dynamically-Determined Object Attributes"
+      owasp:
+        - "ASI02: Unexpected Code Execution"
+      checklist:
+        - "2.15 动态分派/反射安全（P1）"
+      confidence: MEDIUM
+    message: >
+      setattr 的属性名是变量而非固定字符串，可能被模型/外部输入利用来改写危险成员或
+      注入非预期属性。属性名应来自固定 allowlist，不要直接使用外部/模型可控名称。
+    patterns:
+      - pattern: setattr($OBJ, $NAME, $VALUE)
+      - pattern-not: setattr($OBJ, "...", $VALUE)
+
+  - id: ai-redteam-dynamic-import
+    languages: [python]
+    severity: WARNING
+    metadata:
+      category: security
+      cwe:
+        - "CWE-470: Use of Externally-Controlled Input to Select Classes or Code ('Unsafe Reflection')"
+        - "CWE-913: Improper Control of Dynamically-Managed Code Resources"
+      owasp:
+        - "ASI02: Unexpected Code Execution"
+      checklist:
+        - "2.15 动态分派/反射安全（P1）"
+      confidence: MEDIUM
+    message: >
+      动态导入的模块名是变量。若模块名可被模型/外部输入控制，可加载危险或非预期模块。
+      模块名应来自固定 allowlist；优先在文件顶部静态导入，避免运行时按外部名称导入。
+    patterns:
+      - pattern-either:
+          - pattern: __import__($NAME, ...)
+          - pattern: importlib.import_module($NAME, ...)
+          - pattern: importlib.__import__($NAME, ...)
+      - pattern-not: __import__("...", ...)
+      - pattern-not: importlib.import_module("...", ...)
+      - pattern-not: importlib.__import__("...", ...)
+
+  - id: ai-redteam-namespace-dynamic-subscript
+    languages: [python]
+    severity: WARNING
+    metadata:
+      category: security
+      cwe:
+        - "CWE-470: Use of Externally-Controlled Input to Select Classes or Code ('Unsafe Reflection')"
+      owasp:
+        - "ASI02: Unexpected Code Execution"
+      checklist:
+        - "2.15 动态分派/反射安全（P1）"
+      confidence: MEDIUM
+    message: >
+      通过变量下标访问 globals()/locals()/vars() 命名空间，等价于按外部/模型可控名称反射查找，
+      可被引导到危险成员。改用固定字典显式映射，不要用命名空间字典做动态分派。
+    patterns:
+      - pattern-either:
+          - pattern: globals()[$NAME]
+          - pattern: locals()[$NAME]
+          - pattern: vars()[$NAME]
+          - pattern: vars($OBJ)[$NAME]
+      - pattern-not: globals()["..."]
+      - pattern-not: locals()["..."]
+      - pattern-not: vars()["..."]
+      - pattern-not: vars($OBJ)["..."]
+
+  - id: ai-redteam-dynamic-subscript-call
+    languages: [python]
+    severity: INFO
+    metadata:
+      category: security
+      cwe:
+        - "CWE-470: Use of Externally-Controlled Input to Select Classes or Code ('Unsafe Reflection')"
+      owasp:
+        - "ASI02: Unexpected Code Execution"
+      checklist:
+        - "2.15 动态分派/反射安全（P1）"
+      confidence: LOW
+    message: >
+      经变量下标取出对象后直接调用，可能是模型/外部可控的动态函数分派。
+      请人工确认下标名称是否可被外部影响；如属动态分派，改用固定 allowlist 映射并拒绝危险成员。
+    patterns:
+      - pattern: $OBJ[$NAME](...)
+      - pattern-not: $OBJ["..."](...)
