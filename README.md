@@ -6,7 +6,13 @@ A pre-launch review system for AI products: **100 controls, 9 auditor roles, 2 p
 
 [中文说明](./README.zh-CN.md) · [Why a gate, not a checklist](./docs/category.md) · [Changelog](./CHANGELOG.md)
 
-**Run it in the browser: [aisec.viviai.com/gate](https://aisec.viviai.com/gate/)** — 100 controls, no account, nothing uploaded, exports a Markdown sign-off sheet.
+**Site: [aisec.viviai.com](https://aisec.viviai.com/en/)** — run the assessment in the browser (no account, nothing uploaded, exports a Markdown sign-off sheet), read the [100 controls](https://aisec.viviai.com/en/checklist/), or start with the argument.
+
+## Read first
+
+- **[A launch gate is too late — unless there are two](https://aisec.viviai.com/en/notes/two-gates/)** — why one gate always degrades into a signature sheet, and what gate A (pre-build) catches that gate B cannot.
+- **[Configured is not verified](https://aisec.viviai.com/en/notes/configured-is-not-verified/)** — the three false passes that turn a NO-GO into a GO, and the A/B/C evidence rule that stops them.
+- **[Evals answer the model. A gate answers Thursday.](https://aisec.viviai.com/en/notes/evals-dont-answer-thursday/)** — how evals, scanners, gateways and gates divide the work, and why acquirers look at this layer.
 
 ---
 
@@ -26,7 +32,7 @@ So AI features ship on vibes plus a dashboard, and the gap only shows up in an i
 
 | Asset | What it is | Why it exists |
 |---|---|---|
-| [`checklists/core-100.md`](./checklists/core-100.md) | 100 controls across 9 domains: injection → agent & tools → memory/RAG → MCP/A2A → supply chain → app & output → cost abuse → observability → evaluation | The list you actually work through, with P0–P3 severity and framework mapping per item |
+| [`checklists/core-100.md`](./checklists/core-100.md) · [EN](./checklists/core-100.en.md) | 100 controls across 9 domains: injection → agent & tools → memory/RAG → MCP/A2A → supply chain → app & output → cost abuse → observability → evaluation | The list you actually work through, with P0–P3 severity and framework mapping per item |
 | [`checklists/`](./checklists) | 6 vertical add-ons: IoT firmware, mobile app, payments, cloud-native, multi-tenant, web & ops | The same gate, adapted to what you are actually shipping |
 | [`roles/`](./roles) | 9 auditor role prompts + 1 lead that orchestrates them | Turns "review the AI feature" into a review done by nine specialists, cross-checked |
 | [`playbooks/`](./playbooks) | A: pre-build review · B: pre-launch gate | Different timing, different questions; most teams only ever do B and discover A's answers too late |

@@ -2,6 +2,17 @@
 
 All notable changes to the control set are recorded here. The gate is versioned because people cite it: a review should state which checklist version it was run against.
 
+## [0.1.1] — 2026-12-24
+
+**Site**
+- English edition: `checklists/core-100.en.md` translates all 100 controls; the site is now bilingual with `/` (zh) and `/en/` mirrored, `hreflang` (zh-Hans / en / x-default) on every page and `xhtml:link` alternates in the sitemap
+- Three notes published in both languages: *A launch gate is too late — unless there are two*, *Configured is not verified*, *Evals answer the model. A gate answers Thursday.* Each links into numbered controls, so the argument and the checklist stay one artefact
+- Footer now carries an explicit return link to viviai.com plus the family sites; the language switch lives in the masthead
+- Assessment state is namespaced per language (`aisec-gate-v0.1` / `-en`), and the Markdown export is localised
+
+**Repo**
+- Description, homepage and 15 topics set for discovery (`ai-security`, `launch-gate`, `pre-launch-review`, `owasp-llm-top10`, …)
+
 ## [0.1.0] — 2026-12-21
 
 **Site**

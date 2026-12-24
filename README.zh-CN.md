@@ -6,7 +6,13 @@
 
 [English](./README.md) · [为什么是“门禁”而不是“清单”](./docs/category.md) · [变更记录](./CHANGELOG.md)
 
-**在线直接用：[aisec.viviai.com/gate](https://aisec.viviai.com/gate/)** —— 100 项逐条勾选，不用登录、不上传数据，导出一张 Markdown 门禁单。
+**站点：[aisec.viviai.com](https://aisec.viviai.com/)** —— 在线逐条勾选 100 项（不用登录、不上传数据，导出 Markdown 门禁单）、看 [完整清单](https://aisec.viviai.com/checklist/)，或者先读论证。
+
+## 先读这三篇
+
+- **[上线门禁太晚了 —— 除非你有两道](https://aisec.viviai.com/notes/two-gates/)**：为什么一道门最终都会退化成签字纸，以及门 A（立项前）能拦下什么门 B 拦不下的东西。
+- **[配置了不等于验证过](https://aisec.viviai.com/notes/configured-is-not-verified/)**：把 NO-GO 说成 GO 的三句话，以及挡住它们的证据分级 A/B/C。
+- **[评测回答模型，门禁回答周四](https://aisec.viviai.com/notes/evals-dont-answer-thursday/)**：评测、扫描器、网关、门禁各管一段，以及为什么收购方会看这一层。
 
 ---
 
