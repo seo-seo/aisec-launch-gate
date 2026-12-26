@@ -141,7 +141,7 @@ ol.steps li:first-child { border-top: none; }
 ol.steps li::before {
   content: counter(s, decimal-leading-zero);
   position: absolute; left: 0; top: var(--sp-4);
-  font-family: var(--mono); font-size: var(--fs-cap); color: var(--muted);
+  font-size: var(--fs-cap); color: var(--muted); font-variant-numeric: tabular-nums;
 }
 ol.steps strong { display: block; margin-bottom: 2px; }
 
@@ -231,7 +231,7 @@ footer ul { list-style: none; padding: 0; margin: 0; }
 footer li { margin-bottom: var(--sp-1); }
 footer a { border-bottom: none; }
 footer a:hover { border-bottom: 1px solid var(--line-2); }
-.colophon { border-top: 1px solid var(--line); padding-top: var(--sp-4); display: flex; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; font-family: var(--mono); font-size: var(--fs-cap); }
+.colophon { border-top: 1px solid var(--line); padding-top: var(--sp-4); display: flex; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; font-size: var(--fs-cap); }
 
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: var(--sp-4); top: var(--sp-4); background: var(--ink); color: var(--paper); padding: var(--sp-2) var(--sp-3); z-index: 99; }
