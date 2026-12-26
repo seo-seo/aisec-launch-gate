@@ -21,8 +21,8 @@ ROOT = pathlib.Path(__file__).resolve().parent
 REPO = ROOT.parent
 DIST = ROOT / "dist"
 BASE = "https://aisec.viviai.com"
-VERSION = "0.1.0"
-TODAY = datetime.date(2026, 12, 24).isoformat()
+VERSION = "0.1.1"
+TODAY = datetime.date(2026, 12, 26).isoformat()
 
 LANGS = {
     "zh": {"prefix": "", "tag": "zh-CN", "alt": "zh-Hans", "checklist": "core-100.md"},
@@ -197,12 +197,11 @@ def chrome(lang: str, key: str, title: str, desc: str, body: str, jsonld=None) -
 
 # --------------------------------------------------------------------- pages
 def stats_strip(lang: str, domains, total: int) -> str:
-    labels = ["控制项", "检查域", "形态专项", "审计角色"] if lang == "zh" else ["controls", "domains", "verticals", "roles"]
-    nums = [total, len(domains), 6, 10]
-    cells = "".join(
-        f'<div><span class="n">{n}</span><span class="k">{lab}</span></div>' for n, lab in zip(nums, labels)
-    )
-    return f'<div class="wrap"><div class="strip">{cells}</div></div>'
+    if lang == "zh":
+        line = f"{total} 项控制 · {len(domains)} 个域 · 6 份形态专项 · 10 个角色 · v{VERSION}"
+    else:
+        line = f"{total} controls · {len(domains)} domains · 6 verticals · 10 roles · v{VERSION}"
+    return f'<div class="wrap"><p class="meta-line">{line}</p></div>'
 
 
 def domain_list(lang: str, domains, total: int) -> str:
@@ -261,7 +260,7 @@ def build_gate(lang, domains, total):
 
     body = f"""<div class="wrap">
 <div class="u-head-pad">
-  <div class="eyebrow">{c["gate"]["eyebrow"]}</div>
+  <p class="meta-line">{c["gate"]["meta"]}</p>
   <h1 class="u-h2">{c["gate"]["h1"].replace("{{TOTAL}}", str(total))}</h1>
   <p class="lede u-body">{c["gate"]["lede"]}</p>
   <div class="gate-bar">
@@ -278,7 +277,7 @@ def build_gate(lang, domains, total):
     jsonld = {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        "name": "AI Launch Gate — assessment",
+        "name": "AI Launch Gate assessment",
         "applicationCategory": "SecurityApplication",
         "operatingSystem": "Web",
         "url": abs_url(lang, "gate"),
@@ -306,7 +305,7 @@ def build_checklist(lang, domains):
 </div>""")
     body = f"""<div class="wrap">
 <div class="u-head-pad">
-  <div class="eyebrow">{c["checklist"]["eyebrow"]}</div>
+  <p class="meta-line">{c["checklist"]["meta"]}</p>
   <h1 class="u-h2">{c["checklist"]["h1"]}</h1>
   <p class="lede u-body">{c["checklist"]["lede"]}</p>
   <p><a class="btn" href="/{rel_path(lang, "gate")}">{c["checklist"]["cta"]}</a></p>
@@ -330,8 +329,7 @@ def build_checklist(lang, domains):
 def build_method(lang):
     c = CONTENT[lang]
     body = f"""<div class="wrap"><div class="prose">
-<div class="u-prose-pad"><div class="eyebrow">{c["method"]["eyebrow"]}</div>
-<h1 class="u-h2">{c["method"]["h1"]}</h1></div>
+<div class="u-prose-pad"><h1 class="u-h2">{c["method"]["h1"]}</h1></div>
 {c["method"]["body"]}
 <p class="u-mt-7"><a class="btn" href="/{rel_path(lang, "gate")}">{"开始自评" if lang == "zh" else "Run the assessment"}</a>
 <a class="btn ghost" href="/{rel_path(lang, "checklist")}">{"看 100 项" if lang == "zh" else "See the 100 controls"}</a></p>
@@ -358,7 +356,6 @@ def build_notes_index(lang):
 <span class="note-desc">{esc(n["desc"])}</span></li>""")
     body = f"""<div class="wrap">
 <div class="u-head-pad">
-  <div class="eyebrow">{c["notes_index"]["eyebrow"]}</div>
   <h1 class="u-h2">{c["notes_index"]["h1"]}</h1>
   <p class="lede u-body">{c["notes_index"]["lede"]}</p>
 </div>
@@ -384,7 +381,7 @@ def build_note(lang, slug):
     )
     body = f"""<div class="wrap"><div class="prose">
 <p class="crumb"><a href="/{rel_path(lang, "notes")}">{back}</a></p>
-<div class="eyebrow">{n["date"]} · {n["read"]}</div>
+<p class="meta-line">{n["date"]} · {n["read"]}</p>
 <h1 class="u-h2">{esc(n["h1"])}</h1>
 {n["body"]}
 <div class="note-foot">
@@ -412,12 +409,11 @@ def build_updates(lang):
     u = c["updates_page"]
     rows = "".join(f"<li><time>{d}</time><span>{esc(t)}</span></li>" for d, t in c["updates"])
     how = "".join(
-        f"<li><strong>{k}</strong>：{v}</li>" if lang == "zh" else f"<li><strong>{k}</strong> — {v}</li>"
+        f"<li><strong>{k}</strong>：{v}</li>" if lang == "zh" else f"<li><strong>{k}</strong>: {v}</li>"
         for k, v in u["how"]
     )
     body = f"""<div class="wrap"><div class="prose">
-<div class="u-prose-pad"><div class="eyebrow">{u["eyebrow"]}</div>
-<h1 class="u-h2">{u["h1"]}</h1>
+<div class="u-prose-pad"><h1 class="u-h2">{u["h1"]}</h1>
 <p class="u-ink2">{u["lede"].replace("{{VERSION}}", VERSION)}</p></div>
 <h2>{u["version_h"].replace("{{VERSION}}", VERSION).replace("{{TODAY}}", TODAY)}</h2>
 <ul class="plain">{rows}</ul>

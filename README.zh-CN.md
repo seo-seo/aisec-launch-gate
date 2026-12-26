@@ -2,17 +2,17 @@
 
 **AI 功能上线时往往只有一份评测分数，没有人签字。这套东西就是那张签字单。**
 
-面向 AI 产品的上线前评审体系：**100 项控制、9 个审计角色、2 套 Playbook、1 张 GO/NO-GO 门禁单** —— 可以装进 Claude Code / Cursor / Codex 当技能用，也可以让一个不懂安全的产品团队直接照着走。
+面向 AI 产品的上线前评审体系：**100 项控制、9 个审计角色、2 套 Playbook、1 张 GO/NO-GO 门禁单**。可以装进 Claude Code / Cursor / Codex 当技能用，也可以让一个不懂安全的产品团队直接照着走。
 
 [English](./README.md) · [为什么是“门禁”而不是“清单”](./docs/category.md) · [变更记录](./CHANGELOG.md)
 
-**站点：[aisec.viviai.com](https://aisec.viviai.com/)** —— 在线逐条勾选 100 项（不用登录、不上传数据，导出 Markdown 门禁单）、看 [完整清单](https://aisec.viviai.com/checklist/)，或者先读论证。
+**站点：[aisec.viviai.com](https://aisec.viviai.com/)**。在线逐条勾选 100 项（不用登录、不上传数据，导出 Markdown 门禁单）、看 [完整清单](https://aisec.viviai.com/checklist/)，或者先读论证。
 
 ## 先读这三篇
 
-- **[上线门禁太晚了 —— 除非你有两道](https://aisec.viviai.com/notes/two-gates/)**：为什么一道门最终都会退化成签字纸，以及门 A（立项前）能拦下什么门 B 拦不下的东西。
-- **[配置了不等于验证过](https://aisec.viviai.com/notes/configured-is-not-verified/)**：把 NO-GO 说成 GO 的三句话，以及挡住它们的证据分级 A/B/C。
-- **[评测回答模型，门禁回答周四](https://aisec.viviai.com/notes/evals-dont-answer-thursday/)**：评测、扫描器、网关、门禁各管一段，以及为什么收购方会看这一层。
+- **[上线前才看，很多问题已经改不动了](https://aisec.viviai.com/notes/two-gates/)**：如果安全第一次看这个功能是在发布前一周，它能做的只剩签字或叫停。所以这里有两道门，立项前一道，上线前一道，共用一份清单。
+- **[配置了，为什么还是没通过](https://aisec.viviai.com/notes/configured-is-not-verified/)**：测试里模型拒绝了、评测分数很高、上次审过了。这三句话各自漏掉了什么，以及证据 A/B/C 怎么打。
+- **[评测、扫描器、网关、门禁分别管什么](https://aisec.viviai.com/notes/evals-dont-answer-thursday/)**：四件事、四个主人，以及只有门禁会产出的三件东西。
 
 ---
 
@@ -22,7 +22,7 @@
 
 > **这个功能是谁签的字、对照哪份清单签的、证据存在哪？**
 
-评测回答的是"模型在这个任务上好不好"，回答不了"星期四能不能放到客户面前"。安全清单回答的是安全工程师的问题 —— 它假设读者知道 SSRF、BFLA 是什么，而且它止步于代码。两者都没覆盖真正的难点：产品、工程和创始人对"可以发了"这三个字要达成一致。
+评测回答的是"模型在这个任务上好不好"，回答不了"星期四能不能放到客户面前"。安全清单回答的是安全工程师的问题：它假设读者知道 SSRF、BFLA 是什么，而且它止步于代码。两者都没覆盖真正的难点：产品、工程和创始人对"可以发了"这三个字要达成一致。
 
 于是 AI 功能靠感觉加一块看板上线，缺口只在事故复盘时才显现。
 
@@ -38,7 +38,7 @@
 | [`playbooks/`](./playbooks) | A：立项前评审 · B：上线前门禁 | 时机不同问题不同；多数团队只做 B，等发现 A 的答案时已经太晚 |
 | [`templates/`](./templates) | 门禁单 · 评审报告 | 能活过发布的那份产物：谁签的、还开着什么、接受了什么 |
 | [`skills/launch-gate/`](./skills/launch-gate) | 可安装的 agent 技能 | 让门禁跑在团队本来就在用的工具里 |
-| [`rules/`](./rules) | Semgrep 规则：Python 动态分派 | 100 项里有一项被做成了机械检查 —— 能强制的控制，胜过要靠记忆的控制 |
+| [`rules/`](./rules) | Semgrep 规则：Python 动态分派 | 100 项里有一项被做成了机械检查。能强制的控制，胜过要靠记忆的控制 |
 
 ## 安装
 
@@ -65,7 +65,7 @@ cp aisec-launch-gate/skills/launch-gate/SKILL.md .cursor/rules/launch-gate.mdc
 
 ## 一次评审怎么走
 
-1. **先声明形态**：有没有工具调用？MCP？RAG？记忆？多租户？—— 答案决定用哪份清单。
+1. **先声明形态**：有没有工具调用？MCP？RAG？记忆？多租户？答案决定用哪份清单。
 2. **画数据流**：输入 → 模型 → 工具/连接器 → 落点（HTML、SQL、shell、文件、外发 URL）。逐个节点标身份、权限、默认配置、是否人审。
 3. **过 9 个域**：每项填 符合 / 不符合 / 不适用 **附证据**。"配置了"不等于"验证过"。
 4. **加形态专项**：支付、移动、多租户，按你实际发的加。
@@ -89,16 +89,16 @@ cp aisec-launch-gate/skills/launch-gate/SKILL.md .cursor/rules/launch-gate.mdc
 
 ## 证据分级
 
-- **A** — 可从代码/配置或仓库内可复现测试验证
-- **B** — 可从运行记录、日志、评审留档验证
-- **C** — 只能靠判断，需要具名负责人
+- **A**：可从代码/配置或仓库内可复现测试验证
+- **B**：可从运行记录、日志、评审留档验证
+- **C**：只能靠判断，需要具名负责人
 
 C 级不是没用，但它单独撑不起一个 P0。
 
 ## 许可
 
 - 代码与机器可读规则：**Apache-2.0**（[LICENSE](./LICENSE)）
-- 清单、Playbook、角色提示、文档：**CC BY 4.0**（[LICENSE-CONTENT](./LICENSE-CONTENT)）—— 可以整份抄进你自己的仓库，改完保留署名即可
+- 清单、Playbook、角色提示、文档：**CC BY 4.0**（[LICENSE-CONTENT](./LICENSE-CONTENT)）。可以整份抄进你自己的仓库，改完保留署名即可
 
 安全报告请见 [SECURITY.md](./SECURITY.md)。
 

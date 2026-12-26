@@ -10,6 +10,11 @@ All notable changes to the control set are recorded here. The gate is versioned 
 - Footer now carries an explicit return link to viviai.com plus the family sites; the language switch lives in the masthead
 - Assessment state is namespaced per language (`aisec-gate-v0.1` / `-en`), and the Markdown export is localised
 
+**Copy and layout**
+- Every headline, lede, CTA and footer rewritten: no eyebrow labels, no stat strip, no numbered decoration, no em dashes anywhere in the copy. The index now opens on the nine domains, so the first screen is usable rather than promotional
+- Three notes retitled to state the claim instead of balancing two clauses; the pull-quote blocks became paragraphs
+- Typography: `text-wrap: balance` on headings (no single-character orphan lines in Chinese), body measure left at 68ch
+
 **Repo**
 - Description, homepage and 15 topics set for discovery (`ai-security`, `launch-gate`, `pre-launch-review`, `owasp-llm-top10`, …)
 
