@@ -376,3 +376,11 @@ footer .cols a[href^="https://viviai.com"] { color: var(--ink); }
 h1, h2, h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }
 section > .wrap > h2:first-child, section > .wrap > .grid-2:first-child h2 { margin-top: 0; }
+/* links inside the page body read as links, not as bold text */
+main a:not(.btn):not(.skip) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+}
+main a:not(.btn):not(.skip):hover { text-decoration-color: currentColor; }
