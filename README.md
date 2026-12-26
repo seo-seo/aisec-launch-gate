@@ -38,6 +38,7 @@ So AI features ship on vibes plus a dashboard, and the gap only shows up in an i
 | [`playbooks/`](./playbooks) | A: pre-build review · B: pre-launch gate | Different timing, different questions; most teams only ever do B and discover A's answers too late |
 | [`templates/`](./templates) | Gate sign-off sheet · review report | The artefact that survives the launch: who signed, what was open, what was accepted |
 | [`skills/launch-gate/`](./skills/launch-gate) | Installable agent skill | So the gate runs inside the tool your team already works in |
+| [`docs/backlog.md`](./docs/backlog.md) | Eight controls held out of the 100 until a second source exists, and why that rule matters |
 | [`rules/`](./rules) | Semgrep rule: Python dynamic dispatch | One of the 100 controls, made mechanical. A control that can be enforced beats a control that must be remembered |
 
 ## Install

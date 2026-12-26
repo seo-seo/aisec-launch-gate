@@ -21,15 +21,16 @@ ROOT = pathlib.Path(__file__).resolve().parent
 REPO = ROOT.parent
 DIST = ROOT / "dist"
 BASE = "https://aisec.viviai.com"
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 TODAY = datetime.date(2026, 12, 26).isoformat()
+INDEXNOW_KEY = "2c42551a4bf5ed429a6fbc642d846720"
 
 LANGS = {
     "zh": {"prefix": "", "tag": "zh-CN", "alt": "zh-Hans", "checklist": "core-100.md"},
     "en": {"prefix": "en/", "tag": "en", "alt": "en", "checklist": "core-100.en.md"},
 }
 
-SECTIONS = ["index", "gate", "checklist", "method", "notes", "updates"]
+SECTIONS = ["index", "gate", "checklist", "method", "review", "notes", "updates"]
 
 
 # ---------------------------------------------------------------- text helpers
@@ -180,7 +181,7 @@ def chrome(lang: str, key: str, title: str, desc: str, body: str, jsonld=None) -
 </div></header>
 <main id="main">{body}</main>
 <div class="wrap"><div class="updates">
-  <span class="k">{esc(c["nav"][5][1])}</span>
+  <span class="k">{esc(c["updates_label"])}</span>
   <ul>{recent}</ul>
 </div></div>
 <footer><div class="wrap">
@@ -404,6 +405,26 @@ def build_note(lang, slug):
     return chrome(lang, "note:" + slug, f'{n["title"]} · AI Launch Gate', n["desc"], body, jsonld)
 
 
+def build_review(lang):
+    c = CONTENT[lang]
+    r = c["review"]
+    body = f'''<div class="wrap"><div class="prose">
+<div class="u-prose-pad"><h1 class="u-h2">{esc(r["h1"])}</h1></div>
+{r["body"]}
+</div></div>'''
+    jsonld = {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": r["h1"],
+        "serviceType": "AI pre-launch security review",
+        "url": abs_url(lang, "review"),
+        "inLanguage": "zh-CN" if lang == "zh" else "en",
+        "provider": {"@type": "Organization", "name": "AI Launch Gate", "url": BASE + "/"},
+        "areaServed": "Worldwide",
+    }
+    return chrome(lang, "review", r["title"], r["desc"], body, jsonld)
+
+
 def build_updates(lang):
     c = CONTENT[lang]
     u = c["updates_page"]
@@ -453,6 +474,7 @@ def main():
         write(f"{pre}gate/index.html", build_gate(lang, domains, total))
         write(f"{pre}checklist/index.html", build_checklist(lang, domains))
         write(f"{pre}method/index.html", build_method(lang))
+        write(f"{pre}review/index.html", build_review(lang))
         write(f"{pre}notes/index.html", build_notes_index(lang))
         for slug in CONTENT[lang]["notes"]:
             write(f"{pre}notes/{slug}/index.html", build_note(lang, slug))
@@ -488,12 +510,13 @@ def main():
 - [Assessment]({BASE}/en/gate/): score all 100 controls in the browser, export Markdown
 - [Controls]({BASE}/en/checklist/): the full list with severity and framework mapping
 - [Method]({BASE}/en/method/): two gates (pre-build, pre-launch); configured is not verified
+- [Launch review]({BASE}/en/review/): run the gate on a real release with people, not just the sheet
 - [Notes]({BASE}/en/notes/): two gates · three false passes · evals vs gate
 - [Changelog]({BASE}/en/updates/)
 
 ## 中文
 - [概览]({BASE}/) · [在线自评]({BASE}/gate/) · [100 项]({BASE}/checklist/)
-- [方法论]({BASE}/method/) · [文章]({BASE}/notes/) · [更新]({BASE}/updates/)
+- [方法论]({BASE}/method/) · [上线评审]({BASE}/review/) · [文章]({BASE}/notes/) · [更新]({BASE}/updates/)
 
 ## Source
 Repository: https://github.com/seo-seo/aisec-launch-gate
@@ -501,6 +524,8 @@ Repository: https://github.com/seo-seo/aisec-launch-gate
 ## License
 Controls and prose: CC BY 4.0. Code and rules: Apache-2.0.
 """)
+
+    write(f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
 
     write("_headers", """/*
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'

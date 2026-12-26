@@ -2,6 +2,16 @@
 
 All notable changes to the control set are recorded here. The gate is versioned because people cite it: a review should state which checklist version it was run against.
 
+## [0.1.2] — 2026-12-26
+
+**Site**
+- `/review/` (and `/en/review/`): running the gate on a real release. Scope, what we do not do, what we need from you, one address to write to. No pricing on the page
+- IndexNow enabled: the key file ships with the build and all 20 URLs are pushed on deploy, instead of waiting for a crawl
+- Update strip label and colophon moved off the monospace face
+
+**Repo**
+- `docs/backlog.md`: the eight single-source controls that stay out of the 100, with what each asks and why it is held
+
 ## [0.1.1] — 2026-12-24
 
 **Site**

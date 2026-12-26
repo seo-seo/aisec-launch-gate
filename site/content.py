@@ -21,6 +21,7 @@ ZH = {
         ("gate", "在线自评"),
         ("checklist", "100 项"),
         ("method", "方法论"),
+        ("review", "评审"),
         ("notes", "文章"),
         ("updates", "更新"),
     ],
@@ -38,7 +39,10 @@ ZH = {
         "col_level": "级别",
         "col_map": "框架",
     },
+    "updates_label": "更新",
     "updates": [
+        ("2026-12-26", "新增人工评审页 /review/：两小时评审会、签字的门禁单、一周书面结论"),
+        ("2026-12-26", "IndexNow 上线：20 条 URL 直接推给 Bing 等引擎，不等爬虫"),
         ("2026-12-26", "文案与版面重写：去掉模板腔，首页按域直接开跑"),
         ("2026-12-24", "英文版上线：100 项控制全量英译，/en/ 与中文站互挂 hreflang"),
         ("2026-12-24", "新增三篇文章：两道门、配置不等于验证、评测回答不了周四"),
@@ -159,6 +163,40 @@ ZH = {
         "eyebrow": "NOTES · 文章",
         "h1": "文章",
         "lede": "写清楚为什么是这么做的，而不只是要你怎么做。每篇都能直接对到清单里的编号。",
+    },
+    "review": {
+        "title": "AI 上线评审（人工）· AI Launch Gate",
+        "desc": "在一个真实版本上把这份门禁走完：两小时评审会、一张能签字的门禁单、一周内可复盘的书面结论。不做渗透测试，不做合规认证。",
+        "h1": "在具体版本上走一遍",
+        "body": """<p class="lede">清单是给自己用的。如果你要在一个真实版本上做完这道门禁，并且需要有人为结论负责，可以找我们。</p>
+
+<h2>会做什么</h2>
+<ul>
+  <li>评审前读你的 PRD 和数据流图，确定这个形态该用哪几份专项清单</li>
+  <li>一场两小时的会，从 9 个角色里按形态挑 4 个：架构、攻防、产品、评估</li>
+  <li>逐项给判定，符合、不符合、不适用；不符合的写清后果和修法级别</li>
+  <li>会后出一张门禁单：开着什么、谁负责、什么时候关。签字栏留给你的人</li>
+  <li>一周内给一份书面结论，可以放进你的尽调材料</li>
+</ul>
+
+<h2>不会做什么</h2>
+<ul>
+  <li>不做渗透测试和漏洞扫描。这些有专门的人和工具，清单里假定你已经在跑</li>
+  <li>不写 exploit、PoC、绕过方法</li>
+  <li>不做合规认证，不代签法务意见。过门禁不等于合规，方法论那页也这么写</li>
+</ul>
+
+<h2>需要你提供的</h2>
+<ol>
+  <li>产品形态：有没有工具调用、MCP、RAG、记忆、多租户</li>
+  <li>要评审的版本，以及这个版本改了什么</li>
+  <li>数据流图，或者一张能说清链路的架构图</li>
+  <li>期望的发布窗口</li>
+</ol>
+
+<h2>怎么联系</h2>
+<p>写信到 <a href="mailto:jqkp3602@agent.qq.com">jqkp3602@agent.qq.com</a>，附上上面四项。两个工作日内回，先给范围和时间，再谈别的。</p>
+<p>不想写信也行：直接在 <a href="/gate/">在线自评</a> 跑一遍，把导出的 Markdown 发过来，我们从你的判定开始谈。</p>""",
     },
     "notes": {
         "two-gates": {
@@ -303,7 +341,8 @@ ZH = {
     },
     "footer": {
         "cols": [
-            ("产品", [("在线自评", "/gate/", False), ("100 项控制", "/checklist/", False), ("方法论", "/method/", False)]),
+            ("产品", [("在线自评", "/gate/", False), ("100 项控制", "/checklist/", False), ("方法论", "/method/", False),
+                      ("上线评审（人工）", "/review/", False)]),
             ("阅读", [("文章", "/notes/", False), ("更新记录", "/updates/", False),
                       ("开源仓库", "https://github.com/seo-seo/aisec-launch-gate", True),
                       ("llms.txt", "/llms.txt", False)]),
@@ -329,6 +368,7 @@ EN = {
         ("gate", "Assessment"),
         ("checklist", "100 controls"),
         ("method", "Method"),
+        ("review", "Review"),
         ("notes", "Notes"),
         ("updates", "Changelog"),
     ],
@@ -346,7 +386,10 @@ EN = {
         "col_level": "Sev.",
         "col_map": "Framework",
     },
+    "updates_label": "Changelog",
     "updates": [
+        ("2026-12-26", "New page: /en/review/, running the gate on a real release with people"),
+        ("2026-12-26", "IndexNow enabled: 20 URLs pushed to Bing and friends instead of waiting"),
         ("2026-12-26", "Copy and layout rewritten: template voice out, start from any domain"),
         ("2026-12-24", "English edition live: all 100 controls translated, hreflang between /en/ and the Chinese site"),
         ("2026-12-24", "Three notes published: two gates, configured is not verified, evals cannot answer Thursday"),
@@ -467,6 +510,40 @@ EN = {
         "eyebrow": "NOTES",
         "h1": "Notes",
         "lede": "Why it is built this way, not just what to do. Every claim links back to a numbered control.",
+    },
+    "review": {
+        "title": "AI launch review (with people) · AI Launch Gate",
+        "desc": "Run this gate on a real release: a two-hour review, a sign-off sheet with names on it, and a written conclusion you can hand to diligence within a week. No pentest, no compliance certification.",
+        "h1": "Run it on a real release",
+        "body": """<p class="lede">The checklist is for self-service. If you need the gate actually run on a specific release, with someone accountable for the verdict, that is what we do.</p>
+
+<h2>What happens</h2>
+<ul>
+  <li>We read the PRD and the data-flow diagram first, and decide which vertical checklists the shape needs</li>
+  <li>A two-hour session with four of the nine roles, picked for your shape: architecture, offensive, product, evaluation</li>
+  <li>Every control gets a verdict: pass, fail, not applicable. Each fail gets a consequence and a fix level</li>
+  <li>You get a gate sheet: what is open, who owns it, when it closes. The signature lines are for your people</li>
+  <li>Within a week, a written conclusion you can put in front of diligence</li>
+</ul>
+
+<h2>What does not happen</h2>
+<ul>
+  <li>No pentest and no scanning. That work has its own tools and practitioners; several controls assume you already run them</li>
+  <li>No exploits, PoCs or bypass recipes</li>
+  <li>No compliance certification and no legal opinion. Passing this gate does not make you compliant, which the method page says too</li>
+</ul>
+
+<h2>What we need from you</h2>
+<ol>
+  <li>Shape: tool calls, MCP, RAG, memory, multi-tenant</li>
+  <li>The release under review, and what changed in it</li>
+  <li>A data-flow or architecture diagram that shows the chain</li>
+  <li>Your target launch window</li>
+</ol>
+
+<h2>Getting in touch</h2>
+<p>Write to <a href="mailto:jqkp3602@agent.qq.com">jqkp3602@agent.qq.com</a> with those four things. Two working days for a reply, scope and timing first.</p>
+<p>Or skip the email: run the <a href="/en/gate/">assessment</a>, send the exported Markdown, and we start from your verdicts.</p>""",
     },
     "notes": {
         "two-gates": {

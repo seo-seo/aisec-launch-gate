@@ -38,6 +38,7 @@
 | [`playbooks/`](./playbooks) | A：立项前评审 · B：上线前门禁 | 时机不同问题不同；多数团队只做 B，等发现 A 的答案时已经太晚 |
 | [`templates/`](./templates) | 门禁单 · 评审报告 | 能活过发布的那份产物：谁签的、还开着什么、接受了什么 |
 | [`skills/launch-gate/`](./skills/launch-gate) | 可安装的 agent 技能 | 让门禁跑在团队本来就在用的工具里 |
+| [`docs/backlog.md`](./docs/backlog.md) | 8 条只有单一来源、暂不入 100 项的控制，以及为什么这条规矩不能破 |
 | [`rules/`](./rules) | Semgrep 规则：Python 动态分派 | 100 项里有一项被做成了机械检查。能强制的控制，胜过要靠记忆的控制 |
 
 ## 安装
