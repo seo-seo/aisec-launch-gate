@@ -188,7 +188,7 @@ DE = {
 </ol>
 
 <h2>Kontakt</h2>
-<p>Schreiben Sie an <a href="mailto:review@viviai.com">review@viviai.com</a> mit diesen vier Punkten. Antwort in zwei Werktagen, zuerst Umfang und Zeitplan.</p>
+<p>Schreiben Sie an <a href="mailto:jqkp3602@agent.qq.com">jqkp3602@agent.qq.com</a> mit diesen vier Punkten. Antwort in zwei Werktagen, zuerst Umfang und Zeitplan.</p>
 <p>Oder überspringen Sie die Mail: <a href="/de/gate/">Selbstprüfung</a> laufen lassen, das exportierte Markdown schicken, und wir starten bei Ihren Urteilen.</p>""",
     },
     "notes": {
