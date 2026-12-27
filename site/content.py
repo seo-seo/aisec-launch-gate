@@ -53,78 +53,75 @@ ZH = {
     "index": {
         "title": "AI 上线门禁：100 项发布前控制与 GO/NO-GO 签字单",
         "desc": "100 项能回答是或否的上线控制、9 个分工不重叠的审计角色、一张可签字的门禁单。在线逐项勾选，不用登录、不上传数据，导出 Markdown 报告。",
-        "body": """<div class="hero"><div class="wrap">
-  <h1>AI 功能上线前，把该问的问完</h1>
-  <p class="lede">{{TOTAL}} 项控制，每一条都能回答“符合”或“不符合”。配 9 个审计角色、两种时机的 playbook、一张能签字的门禁单。</p>
-  <p class="u-body">不用注册，不上传数据，勾完导出 Markdown。结论绑在版本上，换了模型或提示词就重跑。</p>
-  <div class="cta-row">
-    <a class="btn" href="/gate/">开始逐项自评</a>
-    <a class="btn ghost" href="/checklist/">只看清单</a>
+        "body": """<div class="tile"><div class="wrap">
+  <div class="hero">
+    <h1>AI 功能上线前，把该问的问完</h1>
+    <p class="lede">{{TOTAL}} 项控制，每一条都能回答“符合”或“不符合”。<span class="nb">配 9 个审计角色</span>、两种时机的 playbook、一张能签字的门禁单。</p>
+    <p class="cta-row">
+      <a class="btn" href="/gate/">开始逐项自评</a>
+      <a class="btn ghost" href="/checklist/">只看清单</a>
+    </p>
+    <p class="fine">不用注册，不上传数据，勾完导出 Markdown。结论绑在版本上，换了模型或提示词就重跑。</p>
+    {{SHEET}}
+    {{STATS}}
   </div>
 </div></div>
-{{STATS}}
-<section><div class="wrap">
-  <h2>九个域，从哪开始都行</h2>
+<section class="tile tile-band"><div class="wrap">
+  <div class="tile-head"><h2>九个域，从哪开始都行</h2></div>
   {{DOMAINS}}
-  <p class="u-mt-5">第一次做，建议先把域 1（提示注入）和域 9（评估）过一遍。这两块的问题最容易拖到发布之后才暴露。</p>
+  <p class="u-mt-5 u-ink2">第一次做，先把域 1（提示注入）和域 9（评估）过一遍。这两块的问题最容易拖到发布之后才暴露。</p>
 </div></section>
-<section><div class="wrap">
-  <h2>为什么要有这张单子</h2>
-  <div class="grid-2">
-    <div>
-      <p>做 AI 功能的团队现在都有评测集。评测能说清模型在这个任务上表现如何，说不清这个版本明天能不能开给客户。</p>
-      <p>过去两个月我们给自家产品做上线评审，用的就是这套东西：清单、角色提示词、两种时机的 playbook、签字单。审计时最常问的那句话，答案应该在一份文件里，不在几个人的记忆里。</p>
-      <p><a href="/method/">为什么做成门禁，而不是又一份清单</a></p>
-    </div>
-    <div>
-      <p>它不替代扫描。promptfoo、garak、PyRIT、SAST 该跑还是跑，清单里有几项直接问你怎么处理它们的输出。</p>
-      <p>也不是合规证书。过了门禁不等于符合任何法规，也不对应任何认证。</p>
-      <p>只做防御评审，不写 exploit、PoC、绕过方法。</p>
-    </div>
+<section class="tile tile-dark"><div class="wrap">
+  <div class="tile-head"><h2>为什么要有这张单子</h2></div>
+  <div class="cols-2">
+    <p>做 AI 功能的团队现在都有评测集。评测能说清模型在这个任务上表现如何，说不清这个版本明天能不能开给客户。</p>
+    <p>过去两个月我们给自家产品做上线评审，用的就是这套东西：清单、角色提示词、两种时机的 playbook、签字单。审计时最常问的那句话，答案应该在一份文件里，不在几个人的记忆里。</p>
   </div>
+  <div class="cols-2 u-mt-5">
+    <p>它不替代扫描。promptfoo、garak、PyRIT、SAST 该跑还是跑，清单里有几项直接问你怎么处理它们的输出。</p>
+    <p>也不是合规证书。过了门禁不等于符合任何法规，也不对应任何认证。只做防御评审，不写 exploit、PoC、绕过方法。</p>
+  </div>
+  <p class="u-mt-5"><a href="/method/">为什么做成门禁，而不是又一份清单</a></p>
 </div></section>
-<section><div class="wrap">
-  <h2>一次门禁怎么走</h2>
+<section class="tile"><div class="wrap">
+  <div class="tile-head"><h2>一次门禁怎么走</h2></div>
   <ol class="steps">
-    <li><strong>声明形态</strong>有工具调用吗，用 MCP 吗，有 RAG 和记忆吗，多租户吗。答案决定用哪几份专项清单。</li>
-    <li><strong>画数据流</strong>输入、模型、工具、落点。每个节点标身份、权限、默认配置、有没有人审。</li>
-    <li><strong>逐项判定</strong>填符合、不符合、不适用，每条附证据。配置了不等于验证过。</li>
-    <li><strong>定级</strong>任一 P0 开着就是 NO-GO；P0 和 P1 全关、P2 有主有日期，才是 GO。</li>
-    <li><strong>签字留档</strong>门禁单跟着版本走，写清谁签的、还开着什么。</li>
-    <li><strong>变了就重跑</strong>门禁覆盖一个版本，不覆盖一个产品。</li>
+    <li><strong>声明形态</strong><p>有工具调用吗，用 MCP 吗，有 RAG 和记忆吗，多租户吗。答案决定用哪几份专项清单。</p></li>
+    <li><strong>画数据流</strong><p>输入、模型、工具、落点。每个节点标身份、权限、默认配置、有没有人审。</p></li>
+    <li><strong>逐项判定</strong><p>填符合、不符合、不适用，每条附证据。配置了不等于验证过。</p></li>
+    <li><strong>定级</strong><p>任一 P0 开着就是 NO-GO；P0 和 P1 全关、P2 有主有日期，才是 GO。</p></li>
+    <li><strong>签字留档</strong><p>门禁单跟着版本走，写清谁签的、还开着什么。</p></li>
+    <li><strong>变了就重跑</strong><p>门禁覆盖一个版本，不覆盖一个产品。</p></li>
   </ol>
 </div></section>
-<section><div class="wrap">
-  <h2>最近写的</h2>
+<section class="tile tile-band"><div class="wrap">
+  <div class="tile-head"><h2>最近写的</h2></div>
   <ul class="note-list">
-    <li><a href="/notes/two-gates/">上线前才看，很多问题已经改不动了</a><span class="u-meta">2026-12-24 · 6 分钟</span></li>
-    <li><a href="/notes/configured-is-not-verified/">配置了，为什么还是没通过</a><span class="u-meta">2026-12-24 · 5 分钟</span></li>
-    <li><a href="/notes/evals-dont-answer-thursday/">评测、扫描器、网关、门禁分别管什么</a><span class="u-meta">2026-12-24 · 5 分钟</span></li>
+    <li><a href="/notes/two-gates/"><strong>上线前才看，很多问题已经改不动了</strong><span class="u-meta">2026-12-24，6 分钟</span></a></li>
+    <li><a href="/notes/configured-is-not-verified/"><strong>配置了，为什么还是没通过</strong><span class="u-meta">2026-12-24，5 分钟</span></a></li>
+    <li><a href="/notes/evals-dont-answer-thursday/"><strong>评测、扫描器、网关、门禁分别管什么</strong><span class="u-meta">2026-12-24，5 分钟</span></a></li>
   </ul>
   <p class="u-mt-5"><a href="/notes/">全部文章</a></p>
-</div></section>""",
+</div></section></section>""",
     },
     "gate": {
-        "meta": "v{{VERSION}} · 100 项 · 9 个域 · 全部在浏览器里算",
-        "title": "在线自评：AI 上线门禁 100 项 · 免登录",
+        "meta": ["v{{VERSION}}", "100 项控制", "9 个域", "全部在浏览器里算"],
+        "title": "在线自评：AI 上线门禁 100 项，免登录",
         "desc": "逐项勾选 100 项 AI 上线控制，实时算出 GO/NO-GO，导出 Markdown 门禁报告。全部在浏览器本地完成，不用登录、不上传数据。",
-        "eyebrow": "SELF-ASSESSMENT · 在线自评",
         "h1": "100 项门禁自评",
         "lede": "全部在本地完成：不用登录、不发请求、不存服务器。结论实时计算，可导出 Markdown 报告贴进你自己的门禁单。",
     },
     "checklist": {
-        "meta": "v{{VERSION}} · 9 个域 · CC BY 4.0",
-        "title": "100 项 AI 上线控制清单（9 域 · 带定级与框架映射）",
-        "desc": "9 个域 100 项 AI 上线前必查控制：提示注入、智能体与工具权限、记忆/RAG、MCP、供应链、应用与输出、消耗、可观测、评估。每项带 P0–P3 定级与 OWASP/NIST 映射。",
-        "eyebrow": "REFERENCE · 清单",
+        "meta": ["v{{VERSION}}", "9 个域", "CC BY 4.0"],
+        "title": "100 项 AI 上线控制清单（9 域，含定级与框架映射）",
+        "desc": "9 个域 100 项 AI 上线前必查控制：提示注入、智能体与工具权限、记忆/RAG、MCP、供应链、应用与输出、消耗、可观测、评估。每项带 P0 到 P3 定级与 OWASP/NIST 映射。",
         "h1": "100 项核心控制",
         "lede": "9 个域，每项带默认定级与框架映射。点编号跳到在线自评的对应项；整份清单以 CC BY 4.0 发布，可以抄进你自己的仓库。",
         "cta": "开始逐项自评",
     },
     "method": {
-        "title": "为什么是门禁，不是清单 · AI Launch Gate 方法论",
+        "title": "为什么是门禁，不是清单 | AI Launch Gate 方法论",
         "desc": "AI 团队缺的不是又一份安全清单，而是一个有人签字、有证据、可复跑的上线决定。解释两道门的时机差别，以及为什么“配置了”不算通过。",
-        "eyebrow": "METHOD · 方法论",
         "h1": "为什么是门禁，不是清单",
         "body": """<h2>一、缺的不是清单，是决定</h2>
 <p>2024 到 2026，AI 团队补齐了两样东西：评测和防护。评测回答“模型在这个任务上好不好”，防护回答“这条输入要不要拦”。</p>
@@ -158,14 +155,13 @@ ZH = {
 <p>清单的版本号也是评审的一部分：写明“依据 v0.1.0 判定”，别人才知道你的结论是跑在哪一版控制集上的。</p>""",
     },
     "notes_index": {
-        "title": "文章 · AI Launch Gate",
+        "title": "文章 | AI Launch Gate",
         "desc": "关于 AI 上线评审的写法与判断：两道门的时机、三类假通过、评测与门禁的分工。",
-        "eyebrow": "NOTES · 文章",
         "h1": "文章",
         "lede": "写清楚为什么是这么做的，而不只是要你怎么做。每篇都能直接对到清单里的编号。",
     },
     "review": {
-        "title": "AI 上线评审（人工）· AI Launch Gate",
+        "title": "AI 上线评审（人工）| AI Launch Gate",
         "desc": "在一个真实版本上把这份门禁走完：两小时评审会、一张能签字的门禁单、一周内可复盘的书面结论。不做渗透测试，不做合规认证。",
         "h1": "在具体版本上走一遍",
         "body": """<p class="lede">清单是给自己用的。如果你要在一个真实版本上做完这道门禁，并且需要有人为结论负责，可以找我们。</p>
@@ -217,7 +213,7 @@ ZH = {
 
 <h2>两道门的差别</h2>
 <table>
-  <thead><tr><th>　</th><th>门 A · 立项前</th><th>门 B · 上线前</th></tr></thead>
+  <thead><tr><th>　</th><th>门 A：立项前</th><th>门 B：上线前</th></tr></thead>
   <tbody>
     <tr><td class="id">时机</td><td>PRD 冻结前</td><td>发布前</td></tr>
     <tr><td class="id">问什么</td><td>这个形态有没有我们设计不掉的风险</td><td>这一版有没有证据</td></tr>
@@ -236,7 +232,7 @@ ZH = {
 
 <h2>怎么开始</h2>
 <ol>
-  <li>挑一个还没开始写的功能，用 <a href="/gate/">在线自评</a> 跑门 A。目标不是全过，是找出 2–4 个“形态级”的决定。</li>
+  <li>挑一个还没开始写的功能，用 <a href="/gate/">在线自评</a> 跑门 A。目标不是全过，是找出 2 到 4 个“形态级”的决定。</li>
   <li>把这几条决定写进 PRD 的“不做”那一节，比写进“安全要求”有效得多。</li>
   <li>发版前跑门 B。任一 P0 开着就别发，这不是勇气问题，是顺序问题。</li>
 </ol>
@@ -325,12 +321,11 @@ ZH = {
         },
     },
     "updates_page": {
-        "title": "更新记录 · AI Launch Gate",
+        "title": "更新记录 | AI Launch Gate",
         "desc": "AI 上线门禁的版本与变更记录。清单每次改动留痕，引用时带上版本号。",
-        "eyebrow": "CHANGELOG · 更新记录",
         "h1": "更新记录",
         "lede": "清单与控制项每次改动都留痕。引用时请带上版本号，例如“依据 v{{VERSION}}”。",
-        "version_h": "v{{VERSION}} · {{TODAY}}",
+        "version_h": "v{{VERSION}}，{{TODAY}}",
         "how_h": "怎么读版本号",
         "how": [
             ("主版本", "域的增加或合并，编号重排"),
@@ -341,18 +336,17 @@ ZH = {
     },
     "footer": {
         "cols": [
-            ("产品", [("在线自评", "/gate/", False), ("100 项控制", "/checklist/", False), ("方法论", "/method/", False),
-                      ("上线评审（人工）", "/review/", False)]),
+            ("产品", [("在线自评", "/gate/", False), ("100 项控制", "/checklist/", False),
+                      ("方法论", "/method/", False), ("上线评审（人工）", "/review/", False)]),
             ("阅读", [("文章", "/notes/", False), ("更新记录", "/updates/", False),
                       ("开源仓库", "https://github.com/seo-seo/aisec-launch-gate", True),
                       ("llms.txt", "/llms.txt", False)]),
-            ("viviai 家族", [("viviai.com · AI 知识扫盲主站", "https://viviai.com", True),
-                             ("learn.viviai.com · 知识课堂", "https://learn.viviai.com", True),
-                             ("prompts.viviai.com · 提示词验收", "https://prompts.viviai.com", True)]),
-            ("声明", [("只做防御性评审", "", False), ("不提供 exploit / PoC", "", False), ("清单 CC BY 4.0", "", False)]),
+            ("viviai 家族", [("viviai.com 主站", "https://viviai.com", True),
+                             ("learn.viviai.com 知识课堂", "https://learn.viviai.com", True),
+                             ("prompts.viviai.com 提示词验收", "https://prompts.viviai.com", True)]),
         ],
         "family": '本站在 <a href="https://viviai.com">viviai.com</a> 家族内。主站做 AI 知识扫盲，这里做 AI 上线门禁。',
-        "colophon": ("AI Launch Gate · aisec.viviai.com", "100 项 · 9 域 · 6 专项"),
+        "colophon": ("AI Launch Gate 由 viviai.com 出品", "清单 CC BY 4.0，代码 Apache-2.0"),
     },
 }
 
@@ -400,85 +394,82 @@ EN = {
     "index": {
         "title": "AI Launch Gate: 100 pre-launch controls for AI features",
         "desc": "100 controls that each resolve to yes or no, nine review roles that do not overlap, and a sign-off sheet with a name on it. Run it in the browser, no login, nothing uploaded, export Markdown.",
-        "body": """<div class="hero"><div class="wrap">
-  <h1>Ask the questions before the AI feature ships</h1>
-  <p class="lede">{{TOTAL}} controls, each written so the answer is yes or no. Nine review roles, two playbooks for two different moments, one sheet you can sign.</p>
-  <p class="u-body">No account, nothing uploaded, exports Markdown. The verdict is tied to a version: change the model or the prompt and you run it again.</p>
-  <div class="cta-row">
-    <a class="btn" href="/en/gate/">Run the assessment</a>
-    <a class="btn ghost" href="/en/checklist/">See the {{TOTAL}} controls</a>
+        "body": """<div class="tile"><div class="wrap">
+  <div class="hero">
+    <h1>Ask the questions before the AI feature ships</h1>
+    <p class="lede">{{TOTAL}} controls, each written so the answer is yes or no. Nine review roles, two playbooks for two different moments, one sheet you can sign.</p>
+    <p class="cta-row">
+      <a class="btn" href="/en/gate/">Run the assessment</a>
+      <a class="btn ghost" href="/en/checklist/">See the {{TOTAL}} controls</a>
+    </p>
+    <p class="fine">No account, nothing uploaded, exports Markdown. The verdict is tied to a version: change the model or the prompt and you run it again.</p>
+    {{SHEET}}
+    {{STATS}}
   </div>
 </div></div>
-{{STATS}}
-<section><div class="wrap">
-  <h2>Nine domains, start where you like</h2>
+<section class="tile tile-band"><div class="wrap">
+  <div class="tile-head"><h2>Nine domains, start where you like</h2></div>
   {{DOMAINS}}
-  <p class="u-mt-5">First time through, do domain 1 (injection) and domain 9 (evaluation). Problems there tend to surface after launch, not before.</p>
+  <p class="u-mt-5 u-ink2">First time through, do domain 1 (injection) and domain 9 (evaluation). Problems there tend to surface after launch, not before.</p>
 </div></section>
-<section><div class="wrap">
-  <h2>Why this sheet exists</h2>
-  <div class="grid-2">
-    <div>
-      <p>Teams building AI features have an eval set now. Evals say how the model does on the task. They do not say whether this build can go to customers tomorrow.</p>
-      <p>This is what we used for two months of pre-launch reviews on our own products: the controls, the role prompts, two playbooks, the sign-off sheet. The question auditors ask most should have an answer in a file, not in four people's memory.</p>
-      <p><a href="/en/method/">Why a gate and not another checklist</a></p>
-    </div>
-    <div>
-      <p>It does not replace scanning. Keep running promptfoo, garak, PyRIT and SAST; some controls assume you do and ask what you change because of the output.</p>
-      <p>It is not a compliance certificate. Passing does not make you compliant with anything, and maps to no certification.</p>
-      <p>Defensive review only. No exploits, no PoCs, no bypass recipes.</p>
-    </div>
+<section class="tile tile-dark"><div class="wrap">
+  <div class="tile-head"><h2>Why this sheet exists</h2></div>
+  <div class="cols-2">
+    <p>Teams building AI features have an eval set now. Evals say how the model does on the task. They do not say whether this build can go to customers tomorrow.</p>
+    <p>This is what we used for two months of pre-launch reviews on our own products: the controls, the role prompts, two playbooks, the sign-off sheet. The question auditors ask most should have an answer in a file, not in four people's memory.</p>
   </div>
+  <div class="cols-2 u-mt-5">
+    <p>It does not replace scanning. Keep running promptfoo, garak, PyRIT and SAST; some controls assume you do and ask what you change because of the output.</p>
+    <p>It is not a compliance certificate either. Passing does not make you compliant with anything, and maps to no certification. Defensive review only: no exploits, no PoCs, no bypass recipes.</p>
+  </div>
+  <p class="u-mt-5"><a href="/en/method/">Why a gate and not another checklist</a></p>
 </div></section>
-<section><div class="wrap">
-  <h2>How one gate runs</h2>
+<section class="tile"><div class="wrap">
+  <div class="tile-head"><h2>How one gate runs</h2></div>
   <ol class="steps">
-    <li><strong>Declare the shape</strong>Tool calls? MCP? RAG and memory? Multi-tenant? The answers pick your vertical checklists.</li>
-    <li><strong>Draw the data flow</strong>Input, model, tools, sinks. Each node gets an identity, a permission, a default and a review step.</li>
-    <li><strong>Judge each control</strong>Pass, fail or N/A, with evidence attached. Configured is not verified.</li>
-    <li><strong>Assign severity</strong>Any open P0 is a NO-GO. P0 and P1 closed and P2 owned with a date is a GO.</li>
-    <li><strong>Sign and file</strong>The sheet travels with the release: who signed, what is still open.</li>
-    <li><strong>Re-run on change</strong>A gate covers a version, not a product.</li>
+    <li><strong>Declare the shape</strong><p>Tool calls? MCP? RAG and memory? Multi-tenant? The answers pick your vertical checklists.</p></li>
+    <li><strong>Draw the data flow</strong><p>Input, model, tools, sinks. Each node gets an identity, a permission, a default and a review step.</p></li>
+    <li><strong>Judge each control</strong><p>Pass, fail or N/A, with evidence attached. Configured is not verified.</p></li>
+    <li><strong>Assign severity</strong><p>Any open P0 is a NO-GO. P0 and P1 closed and P2 owned with a date is a GO.</p></li>
+    <li><strong>Sign and file</strong><p>The sheet travels with the release: who signed, what is still open.</p></li>
+    <li><strong>Re-run on change</strong><p>A gate covers a version, not a product.</p></li>
   </ol>
 </div></section>
-<section><div class="wrap">
-  <h2>Recent notes</h2>
+<section class="tile tile-band"><div class="wrap">
+  <div class="tile-head"><h2>Recent notes</h2></div>
   <ul class="note-list">
-    <li><a href="/en/notes/two-gates/">Reviewing a week before launch</a><span class="u-meta">2026-12-24 · 6 min</span></li>
-    <li><a href="/en/notes/configured-is-not-verified/">Three ways a control looks passed and is not</a><span class="u-meta">2026-12-24 · 5 min</span></li>
-    <li><a href="/en/notes/evals-dont-answer-thursday/">What evals, scanners, gateways and gates each cover</a><span class="u-meta">2026-12-24 · 5 min</span></li>
+    <li><a href="/en/notes/two-gates/"><strong>Reviewing a week before launch</strong><span class="u-meta">2026-12-24, 6 min</span></a></li>
+    <li><a href="/en/notes/configured-is-not-verified/"><strong>Three ways a control looks passed and is not</strong><span class="u-meta">2026-12-24, 5 min</span></a></li>
+    <li><a href="/en/notes/evals-dont-answer-thursday/"><strong>What evals, scanners, gateways and gates each cover</strong><span class="u-meta">2026-12-24, 5 min</span></a></li>
   </ul>
   <p class="u-mt-5"><a href="/en/notes/">All notes</a></p>
-</div></section>""",
+</div></section></section>""",
     },
     "gate": {
-        "meta": "v{{VERSION}} · 100 controls · 9 domains · computed in your browser",
+        "meta": ["v{{VERSION}}", "100 controls", "9 domains", "computed in your browser"],
         "title": "Self-assessment: 100 AI launch controls, no login",
         "desc": "Score all 100 AI launch controls in the browser, get a live GO/NO-GO, export a Markdown gate sheet. Everything stays local: no account, no upload.",
-        "eyebrow": "SELF-ASSESSMENT",
         "h1": "The {{TOTAL}}-control gate",
         "lede": "Runs entirely in your browser: no login, no requests, nothing stored server-side. The verdict updates live and exports as Markdown you can paste into your own gate sheet.",
     },
     "checklist": {
-        "meta": "v{{VERSION}} · 9 domains · CC BY 4.0",
+        "meta": ["v{{VERSION}}", "9 domains", "CC BY 4.0"],
         "title": "100 AI launch controls (9 domains, with severity and framework mapping)",
-        "desc": "100 pre-launch controls across 9 domains: prompt injection, agent and tool permissions, memory/RAG, MCP, supply chain, application and output, spend, observability, evaluation. Each with P0–P3 severity and OWASP/NIST mapping.",
-        "eyebrow": "REFERENCE",
+        "desc": "100 pre-launch controls across 9 domains: prompt injection, agent and tool permissions, memory/RAG, MCP, supply chain, application and output, spend, observability, evaluation. Each with P0 to P3 severity and OWASP/NIST mapping.",
         "h1": "The 100 core controls",
         "lede": "Nine domains, each control with a default severity and a framework mapping. Click an ID to land on that item in the assessment. The whole set is CC BY 4.0. Copy it into your own repo.",
         "cta": "Start the assessment",
     },
     "method": {
-        "title": "Why a gate, not a checklist · AI Launch Gate",
+        "title": "Why a gate, not a checklist | AI Launch Gate",
         "desc": "What AI teams lack is not another security list but a ship decision that someone signs, with evidence, and can be re-run. Why there are two gates, and why “configured” is not “passed”.",
-        "eyebrow": "METHOD",
         "h1": "Why a gate, not a checklist",
-        "body": """<h2>1 · The missing piece is the decision, not the list</h2>
+        "body": """<h2>1. The missing piece is the decision, not the list</h2>
 <p>Between 2024 and 2026 AI teams filled in two things: evaluation and guardrails. Evaluation answers “is the model good at this task”. Guardrails answer “should this input be blocked”.</p>
 <p>One layer is still missing: between “the model performs” and “this feature can face customers” there is a decision: who made it, on what basis, leaving what behind.</p>
 <p>What is missing is a document. A team can run three thousand eval cases, wire up a firewall, and still have nothing on file that answers who approved the release.</p>
 
-<h2>2 · Two gates, not one</h2>
+<h2>2. Two gates, not one</h2>
 <p>The critique that “treating security review as a launch gate is already too late” is correct, as long as there is only one gate.</p>
 <p>So there are two:</p>
 <ul>
@@ -487,7 +478,7 @@ EN = {
 </ul>
 <p>Both use the same control set; only the timing and the tolerance differ. A team that only runs B discovers design problems at B, then has to choose between schedule and risk. <a href="/en/notes/two-gates/">That split is the subject of this note</a>.</p>
 
-<h2>3 · Why “configured” is not “passed”</h2>
+<h2>3. Why “configured” is not “passed”</h2>
 <p>Three false passes account for most of it:</p>
 <ul>
   <li>“The model refused in a test” treated as a control. That is a sample, not a control.</li>
@@ -496,23 +487,22 @@ EN = {
 </ul>
 <p>So every item has to land on evidence: a code location, a reproducible test, a runtime log, or a named person.</p>
 
-<h2>4 · How it relates to the standards</h2>
+<h2>4. How it relates to the standards</h2>
 <p>OWASP LLM Top 10, Agentic ASI, the MCP security guidance, MITRE ATLAS and NIST AI RMF tell you which categories of risk exist. A gate covers what those standards leave to you: <strong>who checks, when, against what evidence, and who signs</strong>.</p>
 <p>Read the standards when you need the taxonomy. When you ship on Thursday, use this.</p>
 
-<h2>5 · How it stays current</h2>
+<h2>5. How it stays current</h2>
 <p>Behind the checklist is a daily incident-intelligence pipeline: every public AI, agent or MCP event is abstracted into a pattern (entry point, permission, default, trust boundary, data flow) and compared against the list to decide whether an existing control covers it or a new one is needed. A new control needs a second independent source before it gets a number, so a one-off incident does not become a rule.</p>
 <p>The version number is part of the review: state “assessed against v0.1.0” so the next reader knows which control set your conclusion rests on.</p>""",
     },
     "notes_index": {
-        "title": "Notes · AI Launch Gate",
+        "title": "Notes | AI Launch Gate",
         "desc": "Writing on pre-launch review: when the two gates run, the three false passes, and how evals and gates divide the work.",
-        "eyebrow": "NOTES",
         "h1": "Notes",
         "lede": "Why it is built this way, not just what to do. Every claim links back to a numbered control.",
     },
     "review": {
-        "title": "AI launch review (with people) · AI Launch Gate",
+        "title": "AI launch review (with people) | AI Launch Gate",
         "desc": "Run this gate on a real release: a two-hour review, a sign-off sheet with names on it, and a written conclusion you can hand to diligence within a week. No pentest, no compliance certification.",
         "h1": "Run it on a real release",
         "body": """<p class="lede">The checklist is for self-service. If you need the gate actually run on a specific release, with someone accountable for the verdict, that is what we do.</p>
@@ -563,7 +553,7 @@ EN = {
 
 <h2>The difference between the two</h2>
 <table>
-  <thead><tr><th></th><th>Gate A · pre-build</th><th>Gate B · pre-launch</th></tr></thead>
+  <thead><tr><th></th><th>Gate A: pre-build</th><th>Gate B: pre-launch</th></tr></thead>
   <tbody>
     <tr><td class="id">When</td><td>Before the PRD freezes</td><td>Before release</td></tr>
     <tr><td class="id">Asks</td><td>Does this shape carry a risk we cannot design out</td><td>Does this version have evidence</td></tr>
@@ -596,18 +586,18 @@ EN = {
             "read": "5 min",
             "body": """<p class="lede">The hard part of a review is not finding problems. It is not being talked out of them by “that's handled”. These three phrases do most of the damage.</p>
 
-<h2>1 · “The model refused in our test”</h2>
+<h2>1. “The model refused in our test”</h2>
 <p>That is a sample treated as a control. The refusal may have come from phrasing that happened to trip the safety filter; change the wording, the context length, or wrap it in an email body and it may not.</p>
 <p><strong>Ask instead</strong>: what is the layer on this path that does <em>not</em> depend on the model's judgement?</p>
 <p>The answer is usually code, not prompting: argument validation, allowlists, human review, sandboxing. <a href="/en/gate/#c-2-3">2.3</a> and <a href="/en/gate/#c-1-4">1.4</a> are P0/P1 precisely because they do not rely on the model behaving well.</p>
 <p>If a control's only layer is “the model will refuse”, there is no control. There is a probability.</p>
 
-<h2>2 · “Our eval score is high”</h2>
+<h2>2. “Our eval score is high”</h2>
 <p>There is no attacker in an eval set. It measures the model on tasks <em>you thought of</em>; an attacker works on inputs <em>you did not</em>.</p>
 <p><strong>Ask instead</strong>: how many cases in that set are adversarial, and what are the refusal and false-refusal rates against baseline?</p>
 <p><a href="/en/gate/#c-9-1">9.1</a> requires normal, adversarial-injection and refusal cases for this reason. And <a href="/en/gate/#c-9-3">9.3</a> is the sharper one: run the same LLM judge in both orders; if the verdicts disagree, the judge is not reliable, so its high score should not be trusted either.</p>
 
-<h2>3 · “We reviewed it already”</h2>
+<h2>3. “We reviewed it already”</h2>
 <p>What was approved is <strong>that configuration</strong>, not this product. Change the model, edit the prompt, add one tool, onboard one tenant, and the thing that was approved no longer exists.</p>
 <p><strong>Ask instead</strong>: what changed, and by which rule does that trigger a re-run?</p>
 <p>The decidable form: any change to model version, system prompt, tool set, retrieval source or permission boundary triggers the gate. <a href="/en/gate/#c-7-7">7.7</a> closes the other half: the rollback path itself must be idempotent, or rolling back is just another unreviewed change.</p>
@@ -671,12 +661,11 @@ EN = {
         },
     },
     "updates_page": {
-        "title": "Changelog · AI Launch Gate",
+        "title": "Changelog | AI Launch Gate",
         "desc": "Version and change history for the AI launch gate. Every checklist change is recorded; cite the version.",
-        "eyebrow": "CHANGELOG",
         "h1": "Changelog",
         "lede": "Every change to the checklist and the controls is recorded. Cite the version, e.g. “assessed against v{{VERSION}}”.",
-        "version_h": "v{{VERSION}} · {{TODAY}}",
+        "version_h": "v{{VERSION}}，{{TODAY}}",
         "how_h": "How to read the version",
         "how": [
             ("Major", "Domains added or merged, numbering reassigned"),
@@ -687,17 +676,17 @@ EN = {
     },
     "footer": {
         "cols": [
-            ("Product", [("Assessment", "/en/gate/", False), ("100 controls", "/en/checklist/", False), ("Method", "/en/method/", False)]),
+            ("Product", [("Assessment", "/en/gate/", False), ("100 controls", "/en/checklist/", False),
+                         ("Method", "/en/method/", False), ("Launch review", "/en/review/", False)]),
             ("Reading", [("Notes", "/en/notes/", False), ("Changelog", "/en/updates/", False),
-                         ("Source on GitHub", "https://github.com/seo-seo/aisec-launch-gate", True),
+                         ("Repository", "https://github.com/seo-seo/aisec-launch-gate", True),
                          ("llms.txt", "/llms.txt", False)]),
-            ("viviai family", [("viviai.com · AI literacy, main site", "https://viviai.com", True),
-                               ("learn.viviai.com · courses", "https://learn.viviai.com", True),
-                               ("prompts.viviai.com · prompt acceptance", "https://prompts.viviai.com", True)]),
-            ("Statement", [("Defensive review only", "", False), ("No exploits or PoCs", "", False), ("Controls CC BY 4.0", "", False)]),
+            ("viviai family", [("viviai.com", "https://viviai.com", True),
+                               ("learn.viviai.com", "https://learn.viviai.com", True),
+                               ("prompts.viviai.com", "https://prompts.viviai.com", True)]),
         ],
-        "family": 'Part of the <a href="https://viviai.com">viviai.com</a> family. The main site teaches AI literacy; this one gates AI launches.',
-        "colophon": ("AI Launch Gate · aisec.viviai.com", "100 controls · 9 domains · 6 verticals"),
+        "family": 'Part of the <a href="https://viviai.com">viviai.com</a> family. The main site explains AI; this one gates it before launch.',
+        "colophon": ("AI Launch Gate by viviai.com", "Controls CC BY 4.0, code Apache-2.0"),
     },
 }
 

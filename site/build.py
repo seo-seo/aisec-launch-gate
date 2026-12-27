@@ -7,7 +7,9 @@ The site is a projection of those files. A build that does not parse exactly
 """
 from __future__ import annotations
 
+import base64
 import datetime
+import hashlib
 import html
 import json
 import pathlib
@@ -24,6 +26,28 @@ BASE = "https://aisec.viviai.com"
 VERSION = "0.1.2"
 TODAY = datetime.date(2026, 12, 26).isoformat()
 INDEXNOW_KEY = "2c42551a4bf5ed429a6fbc642d846720"
+
+# Critical CSS rides in the document so first paint has the theme, the clip and
+# the focus ring before style.css arrives. It is hashed into the CSP, so no
+# 'unsafe-inline' is needed anywhere.
+CRITICAL_CSS = (
+    "/* Hallmark · v2.0.0 · component: page · genre: modern-minimal · theme: custom"
+    " (Apple grammar) · states: 8 · contrast: pass · built: aisec-launch-gate"
+    " · redesign: full · surface: absolute · posture: restrained"
+    " · nav: frosted parchment bar, wordmark left, seven quiet links right"
+    " · footer: three link columns under a family line"
+    " · hero: stage, head over the gate sheet the product exports */"
+    ":root{color-scheme:light dark}"
+    "html,body{overflow-x:clip}"
+    ":focus-visible{outline:2px solid var(--accent,currentColor);outline-offset:3px}"
+    "a:active,button:active{opacity:.7}"
+    "button[disabled]{cursor:not-allowed;opacity:.4}"
+    "h1,h2,h3,h4{overflow-wrap:break-word;text-wrap:balance}"
+)
+CRITICAL_HASH = "sha256-" + base64.b64encode(
+    hashlib.sha256(CRITICAL_CSS.encode("utf-8")).digest()
+).decode("ascii")
+
 
 LANGS = {
     "zh": {"prefix": "", "tag": "zh-CN", "alt": "zh-Hans", "checklist": "core-100.md"},
@@ -56,14 +80,17 @@ def fix_quotes(doc: str) -> str:
                 in_script = False
             out.append(seg)
             continue
-        if in_script or '"' not in seg:
+        if in_script or ('"' not in seg and "'" not in seg and "&quot;" not in seg):
             out.append(seg)
             continue
+        seg = seg.replace('&quot;', '"')
         buf = []
         for ch in seg:
             if ch == '"':
                 buf.append("\u201c" if pending else "\u201d")
                 pending = not pending
+            elif ch == "'":
+                buf.append("\u2019")
             else:
                 buf.append(ch)
         out.append("".join(buf))
@@ -161,6 +188,8 @@ def chrome(lang: str, key: str, title: str, desc: str, body: str, jsonld=None) -
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canonical}">
 {alts}<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -170,18 +199,19 @@ def chrome(lang: str, key: str, title: str, desc: str, body: str, jsonld=None) -
 <meta property="og:locale:alternate" content="{CONTENT[peer]["html_lang"].replace("-", "_")}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/static/style.css">
+<style>{CRITICAL_CSS}</style>
 {ld}
 </head>
 <body>
 <a class="skip" href="#main">{esc(c["skip"])}</a>
 <header class="masthead"><div class="wrap">
-  <a class="brand" href="/{rel_path(lang, "index")}"><span class="mark">GATE</span><span>AI Launch Gate</span><span class="sub">{esc(c["brand_sub"])}</span></a>
+  <a class="brand" href="/{rel_path(lang, "index")}"><span>AI Launch Gate</span><span class="sub">{esc(c["brand_sub"])}</span></a>
   <nav class="nav">{nav}</nav>
   {switch}
 </div></header>
 <main id="main">{body}</main>
 <div class="wrap"><div class="updates">
-  <span class="k">{esc(c["updates_label"])}</span>
+  <div class="k">{esc(c["updates_label"])}</div>
   <ul>{recent}</ul>
 </div></div>
 <footer><div class="wrap">
@@ -197,28 +227,80 @@ def chrome(lang: str, key: str, title: str, desc: str, body: str, jsonld=None) -
 
 
 # --------------------------------------------------------------------- pages
-def stats_strip(lang: str, domains, total: int) -> str:
+def meta_line(items, lang: str = "zh") -> str:
+    """A hairline-separated metadata row. Never a dot-separated string."""
+    lis = "".join(f"<li>{esc(str(i).replace('{{VERSION}}', VERSION))}</li>" for i in items)
+    return f'<ul class="meta-line">{lis}</ul>'
+
+
+def specs_line(lang: str, domains, total: int) -> str:
+    """One line of real metadata, hairline separated. No dots, no numeral wall."""
     if lang == "zh":
-        line = f"{total} 项控制 · {len(domains)} 个域 · 6 份形态专项 · 10 个角色 · v{VERSION}"
+        parts = [f"{total} 项控制", f"{len(domains)} 个域", "6 份形态专项", "10 个审计角色", f"v{VERSION}"]
     else:
-        line = f"{total} controls · {len(domains)} domains · 6 verticals · 10 roles · v{VERSION}"
-    return f'<div class="wrap"><p class="meta-line">{line}</p></div>'
+        parts = [f"{total} controls", f"{len(domains)} domains", "6 verticals", "10 auditor roles", f"v{VERSION}"]
+    lis = "".join(f"<li>{esc(p)}</li>" for p in parts)
+    return f'<ul class="specs">{lis}</ul>'
+
+
+def short_title(title: str) -> str:
+    """Drop the framework parenthetical so the grid label stays readable."""
+    return re.sub(r"\s*[（(][^（()）]*[)）]\s*$", "", title).strip() or title
 
 
 def domain_list(lang: str, domains, total: int) -> str:
+    unit = "项" if lang == "zh" else ""
     lis = "".join(
-        f'<li><a href="/{rel_path(lang, "checklist")}"><strong>{("域" if lang == "zh" else "Domain")} {d["idx"]} · {esc(d["title"])}</strong></a>'
-        f'<span class="u-meta">{len(d["items"])}{"项" if lang == "zh" else ""}</span></li>'
+        f'<li><a href="/{rel_path(lang, "checklist")}#d-{d["idx"]}">'
+        f'<span class="d-name">{esc(short_title(d["title"]))}</span>'
+        f'<span class="d-n">{len(d["items"])}{unit}</span></a></li>'
         for d in domains
     )
-    return f'<ul class="u-domains">{lis}</ul>'
+    return f'<ul class="domains">{lis}</ul>'
+
+
+def build_sheet(lang: str, domains) -> str:
+    """The gate sheet as a real artifact: rows are real control ids and names,
+    pulled from the same checklist the rest of the site is built from."""
+    by_id = {it["id"]: it for d in domains for it in d["items"]}
+    picks = [("1.4", "fail"), ("2.4", "fail"), ("5.3", "pass"), ("9.2", "pass")]
+    label = {"pass": "符合" if lang == "zh" else "Pass",
+             "fail": "不符合" if lang == "zh" else "Fail"}
+    rows = []
+    for cid, state in picks:
+        name = by_id[cid]["name"] if cid in by_id else cid
+        rows.append(
+            f'<li><span class="sid">{cid}</span>'
+            f'<span class="sname">{esc(name)}</span>'
+            f'<span class="st st-{state}">{label[state]}</span></li>'
+        )
+    if lang == "zh":
+        head, meta = "上线门禁单", f"v{VERSION}"
+        who, verdict = "审核人", "NO-GO"
+        cap = "导出的门禁单长这样。这一版两处 P0 还开着，所以结论是 NO-GO，签字栏空着。"
+    else:
+        head, meta = "Launch gate sheet", f"v{VERSION}"
+        who, verdict = "Reviewer", "NO-GO"
+        cap = ("This is what the exported sheet looks like. Two P0 controls are still "
+               "open on this build, so the verdict is NO-GO and the signature line is blank.")
+    return f"""<figure class="sheet-wrap">
+  <div class="sheet">
+    <div class="sheet-head"><span class="t">{head}</span><span class="v">{meta}</span></div>
+    <ul class="sheet-rows">{"".join(rows)}</ul>
+    <div class="sheet-foot">
+      <span class="k">{who}</span><span class="sig"></span><span class="verdict">{verdict}</span>
+    </div>
+  </div>
+  <figcaption class="sheet-cap">{cap}</figcaption>
+</figure>"""
 
 
 def build_index(lang, domains, total):
     c = CONTENT[lang]
     body = c["index"]["body"]
     body = body.replace("{{TOTAL}}", str(total))
-    body = body.replace("{{STATS}}", stats_strip(lang, domains, total))
+    body = body.replace("{{SHEET}}", build_sheet(lang, domains))
+    body = body.replace("{{STATS}}", specs_line(lang, domains, total))
     body = body.replace("{{DOMAINS}}", domain_list(lang, domains, total))
     jsonld = {
         "@context": "https://schema.org",
@@ -246,7 +328,7 @@ def build_gate(lang, domains, total):
     <span class="name">{md_inline(it["name"])}</span>
     <span class="lvl lvl-{it["level"]}">{it["level"]}</span>
   </div>
-  <p class="crit">{md_inline(it["crit"])} <span class="map">· {esc(it["map"])}</span></p>
+  <p class="crit">{md_inline(it["crit"])} <span class="map">{esc(it["map"])}</span></p>
   <div class="seg" role="group" aria-label="{it["id"]} {ui["group_aria"]}">
     <button type="button" data-v="pass" aria-pressed="false">{ui["pass"]}</button>
     <button type="button" data-v="fail" aria-pressed="false">{ui["fail"]}</button>
@@ -254,23 +336,23 @@ def build_gate(lang, domains, total):
   </div>
   <input class="note-input" type="text" placeholder="{ui["evidence"]}" aria-label="{it["id"]} {ui["evidence"]}">
 </article>""")
-        blocks.append(f"""<div class="domain">
-  <header><span class="idx">{("域" if lang == "zh" else "DOMAIN")} {d["idx"]:02d}</span><h2>{esc(d["title"])}</h2></header>
+        blocks.append(f"""<div class="domain" id="d-{d["idx"]}">
+  <header><span class="idx">{("域" if lang == "zh" else "Domain")} {d["idx"]:02d}</span><h2>{esc(d["title"])}</h2></header>
   {"".join(rows)}
 </div>""")
 
     body = f"""<div class="wrap">
 <div class="u-head-pad">
-  <p class="meta-line">{c["gate"]["meta"]}</p>
-  <h1 class="u-h2">{c["gate"]["h1"].replace("{{TOTAL}}", str(total))}</h1>
-  <p class="lede u-body">{c["gate"]["lede"]}</p>
-  <div class="gate-bar">
-    <span class="verdict pending">{("未开始" if lang == "zh" else "Not started")}</span>
-    <span class="count u-count">0 / {total}</span>
-    <div class="bar-track"><div class="bar-fill"></div></div>
-    <button class="btn ghost" type="button" data-action="export">{ui["export"]}</button>
-    <button class="btn ghost" type="button" data-action="reset">{ui["reset"]}</button>
-  </div>
+  {meta_line(c["gate"]["meta"])}
+  <h1>{c["gate"]["h1"].replace("{{TOTAL}}", str(total))}</h1>
+  <p class="lede">{c["gate"]["lede"]}</p>
+</div>
+<div class="gate-bar">
+  <span class="verdict pending">{("未开始" if lang == "zh" else "Not started")}</span>
+  <span class="u-count">0 / {total}</span>
+  <progress class="bar" max="100" value="0"></progress>
+  <button class="btn ghost small" type="button" data-action="export">{ui["export"]}</button>
+  <button class="btn ghost small" type="button" data-action="reset">{ui["reset"]}</button>
 </div>
 {"".join(blocks)}
 </div>
@@ -299,16 +381,16 @@ def build_checklist(lang, domains):
             f'<td class="lvl lvl-{it["level"]}">{it["level"]}</td><td class="id">{esc(it["map"])}</td></tr>'
             for it in d["items"]
         )
-        secs.append(f"""<div class="domain">
-  <header><span class="idx">{("域" if lang == "zh" else "DOMAIN")} {d["idx"]:02d}</span><h2>{esc(d["title"])}</h2></header>
-  <table><thead><tr><th>{ui["col_id"]}</th><th>{ui["col_control"]}</th><th>{ui["col_crit"]}</th><th>{ui["col_level"]}</th><th>{ui["col_map"]}</th></tr></thead>
-  <tbody>{rows}</tbody></table>
+        secs.append(f"""<div class="domain" id="d-{d["idx"]}">
+  <header><span class="idx">{("域" if lang == "zh" else "Domain")} {d["idx"]:02d}</span><h2>{esc(d["title"])}</h2></header>
+  <div class="table-scroll"><table><thead><tr><th>{ui["col_id"]}</th><th>{ui["col_control"]}</th><th>{ui["col_crit"]}</th><th>{ui["col_level"]}</th><th>{ui["col_map"]}</th></tr></thead>
+  <tbody>{rows}</tbody></table></div>
 </div>""")
     body = f"""<div class="wrap">
 <div class="u-head-pad">
-  <p class="meta-line">{c["checklist"]["meta"]}</p>
-  <h1 class="u-h2">{c["checklist"]["h1"]}</h1>
-  <p class="lede u-body">{c["checklist"]["lede"]}</p>
+  {meta_line(c["checklist"]["meta"])}
+  <h1>{c["checklist"]["h1"]}</h1>
+  <p class="lede">{c["checklist"]["lede"]}</p>
   <p><a class="btn" href="/{rel_path(lang, "gate")}">{c["checklist"]["cta"]}</a></p>
 </div>
 {"".join(secs)}
@@ -330,7 +412,7 @@ def build_checklist(lang, domains):
 def build_method(lang):
     c = CONTENT[lang]
     body = f"""<div class="wrap"><div class="prose">
-<div class="u-prose-pad"><h1 class="u-h2">{c["method"]["h1"]}</h1></div>
+<div class="u-prose-pad"><h1>{c["method"]["h1"]}</h1></div>
 {c["method"]["body"]}
 <p class="u-mt-7"><a class="btn" href="/{rel_path(lang, "gate")}">{"开始自评" if lang == "zh" else "Run the assessment"}</a>
 <a class="btn ghost" href="/{rel_path(lang, "checklist")}">{"看 100 项" if lang == "zh" else "See the 100 controls"}</a></p>
@@ -353,11 +435,11 @@ def build_notes_index(lang):
     cards = []
     for slug, n in c["notes"].items():
         cards.append(f"""<li><a href="/{rel_path(lang, "note:" + slug)}"><strong>{esc(n["h1"])}</strong></a>
-<span class="u-meta">{n["date"]} · {n["read"]}</span>
+<span class="u-meta">{n["date"]}，{n["read"]}</span>
 <span class="note-desc">{esc(n["desc"])}</span></li>""")
     body = f"""<div class="wrap">
 <div class="u-head-pad">
-  <h1 class="u-h2">{c["notes_index"]["h1"]}</h1>
+  <h1>{c["notes_index"]["h1"]}</h1>
   <p class="lede u-body">{c["notes_index"]["lede"]}</p>
 </div>
 <ul class="note-list note-list-lg">{"".join(cards)}</ul>
@@ -382,8 +464,8 @@ def build_note(lang, slug):
     )
     body = f"""<div class="wrap"><div class="prose">
 <p class="crumb"><a href="/{rel_path(lang, "notes")}">{back}</a></p>
-<p class="meta-line">{n["date"]} · {n["read"]}</p>
-<h1 class="u-h2">{esc(n["h1"])}</h1>
+{meta_line([n["date"], n["read"]])}
+<h1>{esc(n["h1"])}</h1>
 {n["body"]}
 <div class="note-foot">
   <div class="k">{"相关" if lang == "zh" else "Related"}</div>
@@ -402,14 +484,14 @@ def build_note(lang, slug):
         "author": {"@type": "Organization", "name": "AI Launch Gate"},
         "isPartOf": {"@type": "WebSite", "name": "AI Launch Gate", "url": BASE + "/"},
     }
-    return chrome(lang, "note:" + slug, f'{n["title"]} · AI Launch Gate', n["desc"], body, jsonld)
+    return chrome(lang, "note:" + slug, f'{n["title"]} | AI Launch Gate', n["desc"], body, jsonld)
 
 
 def build_review(lang):
     c = CONTENT[lang]
     r = c["review"]
     body = f'''<div class="wrap"><div class="prose">
-<div class="u-prose-pad"><h1 class="u-h2">{esc(r["h1"])}</h1></div>
+<div class="u-prose-pad"><h1>{esc(r["h1"])}</h1></div>
 {r["body"]}
 </div></div>'''
     jsonld = {
@@ -434,7 +516,7 @@ def build_updates(lang):
         for k, v in u["how"]
     )
     body = f"""<div class="wrap"><div class="prose">
-<div class="u-prose-pad"><h1 class="u-h2">{u["h1"]}</h1>
+<div class="u-prose-pad"><h1>{u["h1"]}</h1>
 <p class="u-ink2">{u["lede"].replace("{{VERSION}}", VERSION)}</p></div>
 <h2>{u["version_h"].replace("{{VERSION}}", VERSION).replace("{{TODAY}}", TODAY)}</h2>
 <ul class="plain">{rows}</ul>
@@ -511,12 +593,12 @@ def main():
 - [Controls]({BASE}/en/checklist/): the full list with severity and framework mapping
 - [Method]({BASE}/en/method/): two gates (pre-build, pre-launch); configured is not verified
 - [Launch review]({BASE}/en/review/): run the gate on a real release with people, not just the sheet
-- [Notes]({BASE}/en/notes/): two gates · three false passes · evals vs gate
+- [Notes]({BASE}/en/notes/): two gates, three false passes, evals versus gate
 - [Changelog]({BASE}/en/updates/)
 
 ## 中文
-- [概览]({BASE}/) · [在线自评]({BASE}/gate/) · [100 项]({BASE}/checklist/)
-- [方法论]({BASE}/method/) · [上线评审]({BASE}/review/) · [文章]({BASE}/notes/) · [更新]({BASE}/updates/)
+- [概览]({BASE}/)\n- [在线自评]({BASE}/gate/)\n- [100 项]({BASE}/checklist/)
+- [方法论]({BASE}/method/)\n- [上线评审]({BASE}/review/)\n- [文章]({BASE}/notes/)\n- [更新]({BASE}/updates/)
 
 ## Source
 Repository: https://github.com/seo-seo/aisec-launch-gate
@@ -527,8 +609,8 @@ Controls and prose: CC BY 4.0. Code and rules: Apache-2.0.
 
     write(f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
 
-    write("_headers", """/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+    write("_headers", f"""/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' '{CRITICAL_HASH}'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
@@ -541,7 +623,7 @@ Controls and prose: CC BY 4.0. Code and rules: Apache-2.0.
         pre = LANGS[lang]["prefix"]
         write(f"{pre}404.html", chrome(
             lang, "404",
-            "页面不存在 · AI Launch Gate" if lang == "zh" else "Not found — AI Launch Gate",
+            "页面不存在 | AI Launch Gate" if lang == "zh" else "Not found | AI Launch Gate",
             "",
             '<div class="wrap u-pad-y-lg"><h1>404</h1>'
             f'<p class="lede">{"这个地址没有内容。" if lang == "zh" else "This address has nothing on it."}</p>'

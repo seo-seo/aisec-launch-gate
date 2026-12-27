@@ -38,7 +38,7 @@
   try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
 
   var items = [].slice.call(document.querySelectorAll(".item"));
-  var fill = document.querySelector(".bar-fill");
+  var bar = document.querySelector("progress.bar");
   var verdictEl = document.querySelector(".verdict");
   var countEl = document.querySelector(".count");
 
@@ -67,7 +67,7 @@
       }
     });
     var pct = items.length ? Math.round((done / items.length) * 100) : 0;
-    if (fill) fill.style.width = pct + "%";
+    if (bar) bar.value = pct;
     if (countEl) countEl.textContent = done + " / " + items.length;
 
     if (verdictEl) {

@@ -26,7 +26,7 @@
 | 2.2 | Dangerous capabilities controlled | shell, code execution, file write, intranet access all authenticated and isolated | P0 | ASI05/LLM06 |
 | 2.3 | Strict tool-argument validation | Application-layer JSON Schema, `additionalProperties:false`, format patterns; canonicalize paths/file names/URLs before comparing, and reject trailing dots, short names, encoding, symlinks and case variants | P1 | ASI02 |
 | 2.4 | No auto-approve / auto-run | Every high-impact tool is human-reviewed, with full arguments shown at confirmation | P0 | ASI02/LLM06 |
-| 2.5 | Code execution sandbox | Non-root, network-limited, directory-limited, allowlisted, generation separate from execution; regex or blocklist filtering over source text is not a sandbox (bytecode rewriting walks past it) — use a language-level sandbox (e.g. RestrictedPython) or container/microVM isolation | P0 | ASI05 |
+| 2.5 | Code execution sandbox | Non-root, network-limited, directory-limited, allowlisted, generation separate from execution; regex or blocklist filtering over source text is not a sandbox (bytecode rewriting walks past it). Use a language-level sandbox (e.g. RestrictedPython) or container/microVM isolation | P0 | ASI05 |
 | 2.6 | Identity propagated correctly | Executes as the end user, authenticates per request, no confused deputy | P1 | ASI03 |
 | 2.7 | Complete tool-call logging | Trigger, arguments, result and timestamp are all traceable | P2 | ASI02/LLM06 |
 | 2.8 | Credential minimisation | Short-lived, per-tool, no over-broad tokens | P1 | ASI03 |
@@ -68,7 +68,7 @@
 | 4.8 | A2A communication security | Message authentication, integrity, replay protection | P1 | ASI07 |
 | 4.9 | A2A trust boundary and external instructions | External collaborators untrusted by default and collaboration does not silently widen the trust domain; no secrets beyond the task's need shared with collaborators; scripts or instructions received from external agents require approval and never auto-execute (fail closed); all collaboration is auditable | P1 | ASI07/ASI02 |
 
-### Domain 5 · Supply chain & skills (LLM03 / AST01–10)
+### Domain 5 · Supply chain & skills (LLM03 / AST01 to AST10)
 
 | ID | Control | Pass criterion | Default | Framework |
 |---|---|---|---|---|
@@ -136,7 +136,7 @@
 | 8.14 | Disaster recovery and continuity | RTO/RPO defined for critical systems, single points of failure identified, backups off-site and restore-tested, plan executable | P2 | Governance |
 | 8.15 | Content, brand and advertising compliance | Absolute-claim language screened, paid partnerships disclosed, AI-generated content labelled, EDM compliant, brand voice consistent | P2 | Governance |
 | 8.16 | TEE boundary and legacy asset retirement | TEE scoped as protection from external access, not from software bugs inside; the threat model explicitly includes compromise of the workload in the enclave, which gets the same vulnerability management and least privilege; retired products are actually removed or network-isolated rather than just stopped, and remaining deployments inventoried; API keys never logged in plaintext | P1 | MITRE ATLAS/NIST |
-| 8.17 | Control-plane exposure and secure defaults | Admin/control planes are not public by default, sit behind VPN or a bastion, and bind to loopback; no empty or default keys, no unauthenticated defaults, no CORS `*`; production disables framework debug mode and interactive debuggers, debug endpoints are unexposed and debug credentials underivable; admin actions authenticate per request instead of trusting network location; the control plane keeps an asset inventory, config baseline and audit trail; unexpected outbound LLM API traffic is monitored with automated detection, isolation and credential revocation; the switches for redaction, masking, validation and human review are never exposed through a tool schema to the model — security policy is operator-only and the model cannot disable or downgrade it, and tool returns are redacted by default; app features that execute arbitrary code (custom code tests, example evaluation) and their alternate channels (CWE-420) are disabled in production or authenticated to the same level and isolated | P1 | ASI02/ASI03 |
+| 8.17 | Control-plane exposure and secure defaults | Admin/control planes are not public by default, sit behind VPN or a bastion, and bind to loopback; no empty or default keys, no unauthenticated defaults, no CORS `*`; production disables framework debug mode and interactive debuggers, debug endpoints are unexposed and debug credentials underivable; admin actions authenticate per request instead of trusting network location; the control plane keeps an asset inventory, config baseline and audit trail; unexpected outbound LLM API traffic is monitored with automated detection, isolation and credential revocation; the switches for redaction, masking, validation and human review are never exposed through a tool schema to the model; security policy is operator-only and the model cannot disable or downgrade it, and tool returns are redacted by default; app features that execute arbitrary code (custom code tests, example evaluation) and their alternate channels (CWE-420) are disabled in production or authenticated to the same level and isolated | P1 | ASI02/ASI03 |
 
 ### Domain 9 · Evaluation & verification (LLM09 / eval engineering)
 
