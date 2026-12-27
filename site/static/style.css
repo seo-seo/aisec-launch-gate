@@ -94,7 +94,11 @@
   :root {
     --canvas: #000000;
     --surface: #000000;
-    --tile-dark: #1d1d1f;
+    /* dark flips the two surfaces: bands lift to the tile grey, the
+       emphatic block returns to true black and keeps its edge with a hairline */
+    --tile-dark: #000000;
+    --tile-edge: rgba(255, 255, 255, 0.14);
+    --band-bg: #1d1d1f;
 
     --ink: #f5f5f7;
     --ink-2: #d2d2d7;
@@ -227,9 +231,10 @@ p { margin: 0 0 var(--gap-3); max-width: 66ch; text-wrap: pretty; }
 
 /* ------------------------------------------------ tiles */
 .tile { padding: var(--gap-6) 0; }
-.tile-band { background: var(--canvas); color: var(--ink); }
+.tile-band { background: var(--band-bg); color: var(--ink); }
 .tile-dark {
   background: var(--tile-dark);
+  border-block: 1px solid var(--tile-edge);
   --ink: var(--tile-ink);
   --ink-2: var(--tile-ink-2);
   --muted: var(--tile-muted);
