@@ -6,7 +6,7 @@ A pre-launch review system for AI products: **100 controls, 9 auditor roles, 2 p
 
 [中文说明](./README.zh-CN.md) · [Why a gate, not a checklist](./docs/category.md) · [Changelog](./CHANGELOG.md)
 
-**Site: [aisec.viviai.com](https://aisec.viviai.com/en/)**. Run the assessment in the browser (no account, nothing uploaded, exports a Markdown sign-off sheet), read the [100 controls](https://aisec.viviai.com/en/checklist/), or start with the argument.
+**Site: [aisec.viviai.com](https://aisec.viviai.com/en/)** (also [中文](https://aisec.viviai.com/) and [Deutsch](https://aisec.viviai.com/de/)). Run the assessment in the browser (no account, nothing uploaded, exports a Markdown sign-off sheet), read the [100 controls](https://aisec.viviai.com/en/checklist/), or start with the argument.
 
 ## Read first
 

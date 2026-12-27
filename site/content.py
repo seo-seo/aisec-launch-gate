@@ -33,6 +33,7 @@ ZH = {
         "export": "导出报告",
         "reset": "清空",
         "group_aria": "判定",
+        "start": "未开始",
         "col_id": "编号",
         "col_control": "检查项",
         "col_crit": "判定标准（符合=）",
@@ -374,6 +375,7 @@ EN = {
         "export": "Export report",
         "reset": "Reset",
         "group_aria": "verdict",
+        "start": "Not started",
         "col_id": "ID",
         "col_control": "Control",
         "col_crit": "Pass criterion",
@@ -690,4 +692,11 @@ EN = {
     },
 }
 
+try:
+    from content_de import DE
+except ImportError:  # the German edition is optional; the build degrades to two languages
+    DE = None
+
 CONTENT = {"zh": ZH, "en": EN}
+if DE:
+    CONTENT["de"] = DE

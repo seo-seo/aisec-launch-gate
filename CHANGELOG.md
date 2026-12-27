@@ -2,6 +2,19 @@
 
 All notable changes to the control set are recorded here. The gate is versioned because people cite it: a review should state which checklist version it was run against.
 
+## [Unreleased] — 2026-12-27
+
+**Site**
+- German edition: `checklists/core-100.de.md` translates all 100 controls; `/de/` mirrors index, assessment, checklist, method, review, notes and changelog. `hreflang` now lists zh-Hans / en / de plus x-default, the sitemap carries three alternates per URL, and the masthead switcher shows every language with the current one marked
+- German copy is written, not machine-translated: same theses and control numbers as the English edition, German prose
+- Builder is now N-language: per-language structural labels live in `UI`, so a fourth language is a checklist file plus a content module
+
+**Site fixes**
+- Emphatic dark band and the parchment band now invert in dark mode (band lifts to `#1d1d1f`, the emphatic block returns to true black with a hairline), so the alternating surfaces survive the dark theme
+- Checklist tables collapse to one card per control on phones instead of clipping the severity and framework columns
+- Language switcher moved to its own row on small screens, so the seven nav links are not squeezed out by three pills
+- Server-rendered "not started" label on the assessment bar is now per language instead of reusing the English string
+
 ## [0.1.2] — 2026-12-26
 
 **Site**

@@ -1,10 +1,27 @@
 /* Gate runner: local-only. No network, no account, no key.
    State lives in localStorage under one key per language; export produces Markdown. */
 (function () {
-  var en = document.documentElement.lang.indexOf("en") === 0;
-  var KEY = en ? "aisec-gate-v0.1-en" : "aisec-gate-v0.1";
+  var L = (document.documentElement.lang || "zh").slice(0, 2);
+  if (!/^(zh|en|de)$/.test(L)) L = "en";
+  var KEY = "aisec-gate-v0.1" + (L === "zh" ? "" : "-" + L);
 
-  var T = en ? {
+  var T = {
+  de: {
+    start: "Nicht begonnen",
+    nogo: "NO-GO · ",
+    goCond: "GO (bedingt) · P2 × ",
+    progress: "Läuft · keine Blocker",
+    go: "GO",
+    resetConfirm: "Alle Antworten dieser Prüfung löschen?",
+    reportTitle: "# AI Launch Gate — Bewertung",
+    generated: "Erstellt: ",
+    thead: ["| ID | Urteil | Stufe | Kontrolle | Beleg |", "|---|---|---|---|---|"],
+    pass: "Erfüllt", fail: "Nicht erfüllt", na: "Nicht zutreffend",
+    verdict: "## Urteil",
+    nogoLine: function (n) { return "NO-GO: " + n + " P0/P1-Kontrolle(n) noch offen."; },
+    okLine: "Kein offenes P0/P1. P2 braucht Eigentümer und Datum."
+  },
+  en: {
     start: "Not started",
     nogo: "NO-GO · ",
     goCond: "GO (conditional) · P2 × ",
@@ -18,7 +35,8 @@
     verdict: "## Verdict",
     nogoLine: function (n) { return "NO-GO: " + n + " P0/P1 control(s) still open."; },
     okLine: "No open P0/P1. P2 items need an owner and a date."
-  } : {
+  },
+  zh: {
     start: "未开始",
     nogo: "NO-GO · ",
     goCond: "GO（有条件）· P2 × ",
@@ -32,7 +50,8 @@
     verdict: "## 结论",
     nogoLine: function (n) { return "NO-GO：仍有 " + n + " 项 P0/P1 未关闭。"; },
     okLine: "无 P0/P1 阻断项；P2 需有负责人与日期。"
-  };
+  }
+  }[L];
 
   var state = {};
   try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
